@@ -4,3 +4,5 @@
 @media (max-width:580px){.cards,.modelgrid,.steps,.comparison{grid-template-columns:1fr}.modelgrid{gap:1.5rem}.model{border-bottom:1px solid var(--line)}.card>div{padding-bottom:.3rem}.pair{grid-template-columns:1fr}.steps>div{padding-bottom:.3rem}.foot{grid-template-columns:1fr}.cards{gap:1.35rem}.formlayout .call{font-size:1.05rem}.hero-text{padding:1.9rem 5vw}.comparison dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.comparison dd{font-size:.9rem}.intro{padding-top:1.6rem}.fields .btn{width:100%}}
 @media(prefers-reduced-motion:no-preference){.hero img{animation:reveal .44s ease-out}@keyframes reveal{from{opacity:.7}to{opacity:1}}}
 summary{cursor:pointer;font-weight:650;padding:.72rem 0}details{border-top:1px solid var(--line)}details ul{padding-left:1.25rem}details li,details p{margin:.25rem 0 .55rem}.model details{margin-top:1rem}.model[id]{scroll-margin-top:1.1rem}.prepare{border-color:#9caea0}
+
+@media (max-width:800px) and (scripting:enabled){.navrow .toggle[hidden]{display:inline-block!important}.navrow #menu{display:none}.navrow .toggle[aria-expanded="true"]+#menu:not([hidden]){display:flex}}
