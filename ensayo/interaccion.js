@@ -19,7 +19,7 @@ function prepareForm(form){
   const fields=form.elements, params=new URLSearchParams(location.search);
   const service=fields.servicio, model=fields.modelo, reply=fields.respuesta;
   const result=form.querySelector('.result');
-  const allowedOrigins=['Portada','Construcción','Reforma','Energía','Inspiración','Baños','Estudio solar','Contacto','Catálogo de baños'];
+  const allowedOrigins=['Portada','Construcción','Reforma','Energía','Inspiración','Baños','Estudio solar','Contacto','Catálogo de baños','Caso de cocina'];
   const origin=allowedOrigins.includes(params.get('origen'))?params.get('origen'):form.dataset.origin;
   function choose(select,value){if([...select.options].some(o=>o.value===value))select.value=value;}
   choose(service,params.get('servicio'));choose(model,params.get('modelo'));
