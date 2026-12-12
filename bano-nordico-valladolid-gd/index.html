@@ -42,6 +42,8 @@ function grveReadCookie(name) {var nameEQ = name + '=';var ca = document.cookie.
   if(started)return;
   started=true;
   const styles=document.getElementById('gp-styles');
+  const layout=styles.content.querySelector('link');
+  const ready=new Promise(resolve=>{layout.onload=layout.onerror=resolve});
   styles.replaceWith(styles.content);
   const el=document.createElement('script');
   el.src='/gp3-previa/wp-content/cache/autoptimize/js/autoptimize_19582916b7400c1c6503cd4d5bab6b32.js';
@@ -58,7 +60,10 @@ function grveReadCookie(name) {var nameEQ = name + '=';var ca = document.cookie.
    panel.querySelector('.grve-close-btn')?.addEventListener('click',change);
    if(pending)change();
   };
-  document.head.append(el);
+  const preload=document.createElement('link');
+  preload.rel='preload';preload.as='script';preload.href=el.src;
+  document.head.append(preload);
+  ready.then(()=>document.head.append(el));
  }
  const hero=document.querySelector('#grve-main-content img[fetchpriority=high]');
  const paint=()=>requestAnimationFrame(()=>requestAnimationFrame(start));
