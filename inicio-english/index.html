@@ -52,9 +52,7 @@ function grveReadCookie(name) {var nameEQ = name + '=';var ca = document.cookie.
  }
  const hero=document.querySelector('#grve-main-content img[fetchpriority=high]');
  const paint=()=>requestAnimationFrame(()=>requestAnimationFrame(start));
- const bg=new Image();bg.src=document.querySelector('link[as=image][media="'+(matchMedia('(max-width: 600px)').matches?'(max-width: 600px)':'(min-width: 601px)')+'"]').href;
- if(bg)bg.decode().then(paint,paint);
- else paint();
+ paint();
  setTimeout(start,2500);
 })();
 </script><aside aria-label="Vista previa" id="gp3-preview-banner" style="position:fixed;z-index:50000;left:8px;bottom:8px;padding:5px 9px;background:#073f33;color:white;font:12px system-ui">GP3 · versión B de prueba</aside></body></html>
