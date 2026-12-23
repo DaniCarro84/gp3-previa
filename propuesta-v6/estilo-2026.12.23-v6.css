@@ -328,3 +328,13 @@ body :is(h1,h2,h3,em){letter-spacing:-.03em}
 .v5-section .connected a{display:block;margin-bottom:12px}
 .v5-plain-cover{min-height:200px;background:linear-gradient(145deg,#004734,#092e26)}
 @media(max-width:700px){.hero .actions>a:last-child{flex-basis:100%}.v5-section h2{font-size:2rem}}
+
+/* Fotografias de los tres casos de la portada */
+.case-photo{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.case-photo img{position:static;min-height:0}
+.case-photo figcaption{padding:5px 16px;font-size:.75rem;color:#355547}
+@media(min-width:811px) and (max-width:900px){
+ #ejemplos .story{grid-template-columns:1fr}
+ #ejemplos .case-photo{height:clamp(290px,42vw,360px)}
+ #caso-0 .case-photo img{object-position:center 65%}
+}
