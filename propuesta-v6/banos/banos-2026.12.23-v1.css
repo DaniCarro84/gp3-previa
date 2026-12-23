@@ -1,0 +1,12 @@
+.inner{background:#093d31;padding-block:clamp(2rem,4vw,4rem)}
+.bath-models{padding-block:0 clamp(2.5rem,6vw,5rem)}
+.bath-models h2{margin:0 0 .5rem;font-size:clamp(1.35rem,3vw,2rem);line-height:1.15}
+.bath-models>p{margin:0 0 1.4rem}
+.bath-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,3vw,2rem)}
+.bath-grid figure{margin:0}
+.bath-grid img{display:block;width:100%;height:auto;border-radius:.65rem;background:#edf3ed}
+.bath-grid figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1rem;margin-top:.5rem}
+.bath-grid figcaption span{font-size:.875rem}
+.bath-links{display:grid;gap:.65rem;margin:0;padding-left:1.25rem}
+.bath-links a{text-decoration:underline;text-underline-offset:.18em}
+@media(min-width:700px){.bath-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
