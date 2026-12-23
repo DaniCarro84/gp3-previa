@@ -105,7 +105,7 @@ small{display:block}
 .edit{margin-top:18px;text-decoration:underline}
 footer .wrap{gap:24px;font-size:.81rem;padding:29px 0;flex-wrap:wrap}
 footer span:last-child{margin-left:auto;color:var(--muted)}
-.inner{padding:58px 0 76px;background:linear-gradient(90deg,#062a20fa 0%,#062a20e0 42%,#062a2050),url(casa-1856-2026.12.23-v1.webp) center/cover}
+.inner{padding:58px 0 76px;background:linear-gradient(90deg,#062a20fa 0%,#062a20e0 42%,#062a2050),url(casa-1860-2026.12.23-v3.webp) center/cover}
 .back{display:inline-block;margin-bottom:46px;font-size:.92rem}
 .inner h1{font-size:clamp(3rem,5.6vw,6.5rem);max-width:18ch;margin:20px 0}
 .inner p{max-width:55ch;margin-bottom:30px;font-size:1.14rem}
@@ -141,7 +141,7 @@ h2{font-size:clamp(2.4rem,9.7vw,3.3rem)}.block,.contact,.example,#soluciones{pad
 .service{padding:23px}.service div svg:first-child{width:36px;height:36px}.service h3{margin:20px 0 9px}.service p{max-width:none}
 .steps{margin-top:35px}.steps b{padding:15px 0}.graph{padding:20px}.legend{font-size:.73rem;gap:12px}.choice button{font-size:.82rem}
 .split>div>p{font-size:1rem}.direct{gap:16px;font-size:.91rem}.pair{grid-template-columns:1fr;gap:0}.case .pair{gap:22px}
-footer .wrap{gap:14px}footer span{width:100%}.inner{padding:35px 0 48px;background:linear-gradient(#042a20aa,#042a20f5),url(casa-1024-2026.12.23-v1.webp) 68% center/cover}
+footer .wrap{gap:14px}footer span{width:100%}.inner{padding:35px 0 48px;background:linear-gradient(#042a20aa,#042a20f5),url(casa-1024-2026.12.23-v3.webp) 68% center/cover}
 .inner h1{font-size:clamp(2.42rem,10vw,3.5rem)}.inner p{font-size:1rem}.extra{padding-bottom:50px}.explain .more{font-size:.88rem}
 }
 @media(max-width:380px){.hero{min-height:660px}.actions{gap:12px}.actions .btn,.actions .more{font-size:.79rem;gap:5px}.actions .btn{padding:0 14px}.logo{width:113px}.bar{gap:7px}.heat{top:27%}.composer{padding:17px}.btn{font-size:.88rem}}
