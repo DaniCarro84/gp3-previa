@@ -29,77 +29,80 @@ if($('#curva')){
     $('#lectura').textContent=notes[btn.dataset.mode]
   }))
 }
-const form=$('#consulta'), recap=$('#resumen')
-form.hidden=false
-const scope=$('#alcance')
-const profiles=[...document.querySelectorAll('[data-profile]')]
-const anchors=['#vivienda','#negocio','#profesionales']
-profiles.forEach(btn=>btn.addEventListener('click',()=>{
-  if(location.protocol.startsWith('http'))history.replaceState(null,'',anchors[Number(btn.dataset.profile)])
-  profiles.forEach(b=>{
-    b.setAttribute('aria-pressed',String(b===btn))
-    document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn
-  })
-}))
-function openExample(){
-  const target=profiles[anchors.indexOf(location.hash)]
-  if(!target)return
-  target.click()
-  $('#ejemplos').scrollIntoView({behavior:'instant'})
-}
-window.addEventListener('hashchange',openExample)
-if(profiles.length&&anchors.includes(location.hash)) window.addEventListener('load',openExample,{once:true})
-document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
-  const dialog=document.getElementById(btn.dataset.open)
-  dialog.showModal()
-  dialog.scrollTop=0
-}))
-document.querySelectorAll('a[data-scope]').forEach(a=>a.addEventListener('click',()=>{
-  const dialog=a.closest('dialog')
-  if(dialog)dialog.close()
-  if(a.dataset.interest)$('#interes').value=a.dataset.interest
-  if(a.dataset.kind)$('#tipo').value=a.dataset.kind
-  scope.value=a.dataset.scope
-  recap.hidden=true;form.hidden=false
-  requestAnimationFrame(()=>$('#interes').focus({preventScroll:true}))
-}))
-$('.copy').addEventListener('click',async()=>{
-  try{
-    await navigator.clipboard.writeText($('#texto').textContent)
-    $('#copiado').textContent='Texto copiado.'
-  }catch{
-    const range=document.createRange()
-    range.selectNodeContents($('#texto'))
-    const selection=window.getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
-    $('#copiado').textContent='Texto seleccionado. Utiliza la opción Copiar de tu dispositivo.'
+const form=$('#consulta')
+if(form){
+  const recap=$('#resumen')
+  form.hidden=false
+  const scope=$('#alcance')
+  const profiles=[...document.querySelectorAll('[data-profile]')]
+  const anchors=['#vivienda','#negocio','#profesionales']
+  profiles.forEach(btn=>btn.addEventListener('click',()=>{
+    if(location.protocol.startsWith('http'))history.replaceState(null,'',anchors[Number(btn.dataset.profile)])
+    profiles.forEach(b=>{
+      b.setAttribute('aria-pressed',String(b===btn))
+      document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn
+    })
+  }))
+  function openExample(){
+    const target=profiles[anchors.indexOf(location.hash)]
+    if(!target)return
+    target.click()
+    $('#ejemplos').scrollIntoView({behavior:'instant'})
   }
-})
-form.addEventListener('submit',e=>{
-  e.preventDefault()
-  const topic=$('#interes').value, town=$('#municipio').value.trim()
-  const note=$('#nota').value.trim()
-  const prompt={
-    'Gestión y seguimiento':'Quiero revisar mi consumo y saber cómo haríais el seguimiento. ¿Qué datos necesitáis?',
-    'Cálculo y suministro':'Quiero encargaros el cálculo y la compra de los equipos. ¿Qué necesitáis para preparar la oferta?',
-    'Comparar instaladores locales':'Quiero comparar presupuestos de montaje en mi zona y elegir al instalador. ¿Cómo lo organizamos?',
-    'Por definir':'¿Qué datos necesitáis para orientar el siguiente paso?',
-    'Solo el estudio':'¿Podéis indicarme el alcance, el coste y la entrega del estudio?',
-    'Estudio y ejecución':'Me interesa que valoréis la mejora y os encarguéis de su puesta en marcha. ¿Por dónde empezamos?',
-    'Ejecución de un proyecto definido':'Ya tengo el proyecto definido. ¿Qué documentación necesitáis para valorar la ejecución?',
-    'Gestión de trámites':'¿Qué documentos y fechas debéis revisar para valorar la gestión?'
-  }[scope.value]
-  const about=topic==='Necesito orientación'?'Necesito orientación para mejorar el consumo de energía.':'Me gustaría consultar sobre '+topic.toLowerCase()+'.'
-  const message=['Hola, Green Path.','',about,$('#tipo').value+' en '+town+'.',...(scope.value==='Por definir'?[]:['Alcance solicitado · '+scope.value]),...(note?[note]:[]),'',prompt].join('\n')
-  $('#copiado').textContent=''
-  $('#texto').textContent=message
-  $('#email').href='mailto:info@gp3.es?subject='+encodeURIComponent('Green Path · '+topic+' · '+town)+'&body='+encodeURIComponent(message)
-  form.hidden=true;recap.hidden=false;recap.querySelector('h3').focus()
-})
-$('.edit').addEventListener('click',()=>{
-  form.hidden=false;recap.hidden=true;$('#interes').focus()
-})
+  window.addEventListener('hashchange',openExample)
+  if(profiles.length&&anchors.includes(location.hash)) window.addEventListener('load',openExample,{once:true})
+  document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
+    const dialog=document.getElementById(btn.dataset.open)
+    dialog.showModal()
+    dialog.scrollTop=0
+  }))
+  document.querySelectorAll('a[data-scope]').forEach(a=>a.addEventListener('click',()=>{
+    const dialog=a.closest('dialog')
+    if(dialog)dialog.close()
+    if(a.dataset.interest)$('#interes').value=a.dataset.interest
+    if(a.dataset.kind)$('#tipo').value=a.dataset.kind
+    scope.value=a.dataset.scope
+    recap.hidden=true;form.hidden=false
+    requestAnimationFrame(()=>$('#interes').focus({preventScroll:true}))
+  }))
+  $('.copy').addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText($('#texto').textContent)
+      $('#copiado').textContent='Texto copiado.'
+    }catch{
+      const range=document.createRange()
+      range.selectNodeContents($('#texto'))
+      const selection=window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      $('#copiado').textContent='Texto seleccionado. Utiliza la opción Copiar de tu dispositivo.'
+    }
+  })
+  form.addEventListener('submit',e=>{
+    e.preventDefault()
+    const topic=$('#interes').value, town=$('#municipio').value.trim()
+    const note=$('#nota').value.trim()
+    const prompt={
+      'Gestión y seguimiento':'Quiero revisar mi consumo y saber cómo haríais el seguimiento. ¿Qué datos necesitáis?',
+      'Cálculo y suministro':'Quiero encargaros el cálculo y la compra de los equipos. ¿Qué necesitáis para preparar la oferta?',
+      'Comparar instaladores locales':'Quiero comparar presupuestos de montaje en mi zona y elegir al instalador. ¿Cómo lo organizamos?',
+      'Por definir':'¿Qué datos necesitáis para orientar el siguiente paso?',
+      'Solo el estudio':'¿Podéis indicarme el alcance, el coste y la entrega del estudio?',
+      'Estudio y ejecución':'Quiero que valoréis la mejora y la coordinación del montaje. ¿Qué datos necesitáis?',
+      'Ejecución de un proyecto definido':'Ya tengo el proyecto definido. ¿Qué documentación necesitáis para valorar la ejecución?',
+      'Gestión de trámites':'¿Qué documentos y fechas debéis revisar para valorar la gestión?'
+    }[scope.value]
+    const about=topic==='Necesito orientación'?'Necesito orientación para mejorar el consumo de energía.':'Me gustaría consultar sobre '+topic.toLowerCase()+'.'
+    const message=['Hola, Green Path.','',about,$('#tipo').value+' en '+town+'.',...(scope.value==='Por definir'?[]:['Alcance solicitado · '+scope.selectedOptions[0].textContent]),...(note?[note]:[]),'',prompt].join('\n')
+    $('#copiado').textContent=''
+    $('#texto').textContent=message
+    $('#email').href='mailto:info@gp3.es?subject='+encodeURIComponent('Green Path · '+topic+' · '+town)+'&body='+encodeURIComponent(message)
+    form.hidden=true;recap.hidden=false;recap.querySelector('h3').focus()
+  })
+  $('.edit').addEventListener('click',()=>{
+    form.hidden=false;recap.hidden=true;$('#interes').focus()
+  })
+}
 
 const scene=document.querySelector('.house')
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
