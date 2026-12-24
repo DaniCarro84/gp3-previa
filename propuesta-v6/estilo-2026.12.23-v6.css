@@ -120,8 +120,8 @@ article h3{margin-top:12px}
 @media(max-width:940px){
 :root{--header:72px}.bar{gap:20px}.phone{margin-left:auto}
 .toggle{display:grid;place-items:center;width:34px;height:46px}.toggle svg{width:28px;height:28px}.toggle[aria-expanded=false] svg+svg,.toggle[aria-expanded=true] svg:first-child{display:none}
-nav{display:none;position:absolute;left:0;top:100%;width:100%;padding:10px 6.2% 25px;background:var(--soft);max-height:calc(100dvh - var(--header));overflow:auto;box-shadow:0 20px 26px #00261b20}
-nav.open{display:block}nav>a,.drop summary{display:flex;padding:15px 0;border-top:1px solid var(--line);justify-content:space-between;font-size:1.05rem}
+#menu{display:none;position:absolute;left:0;top:100%;width:100%;padding:10px 6.2% 25px;background:var(--soft);max-height:calc(100dvh - var(--header));overflow:auto;box-shadow:0 20px 26px #00261b20}
+#menu.open{display:block}#menu>a,.drop summary{display:flex;padding:15px 0;border-top:1px solid var(--line);justify-content:space-between;font-size:1.05rem}
 .drop div{position:static;width:auto;box-shadow:none;background:transparent;padding:0 12px 10px}
 .grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:38px}.steps{gap:25px}
 .sectionTop{display:block}.sectionTop p{max-width:46ch;margin-top:18px}.hero .wrap{min-height:545px}.hero .label{font-size:.68rem}

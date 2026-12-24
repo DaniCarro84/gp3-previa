@@ -18,3 +18,5 @@
 .v6-copy summary{cursor:pointer;font-weight:650}
 .v6-related{margin-top:1.55rem;border-top:1px solid #c9d5ce;padding-top:1.15rem}
 @media(max-width:480px){.v6-copy th,.v6-copy td{padding:.45rem;overflow-wrap:anywhere}}
+
+@media(max-width:940px){.v6-related{display:block}}
