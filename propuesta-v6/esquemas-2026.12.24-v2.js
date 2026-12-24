@@ -1,5 +1,6 @@
 (() => {
   const duration = 10
+  const emptyAt = 5
   const svgNamespace = 'http://www.w3.org/2000/svg'
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   const scenes = new Map()
@@ -10,6 +11,8 @@
     const controls = element.querySelector('.gp-controls')
     const select = controls.querySelector('select')
     const button = controls.querySelector('button')
+    const hasNightSequence = Boolean(svg.querySelector('[data-night-source]'))
+    const isNight = () => hasNightSequence && state === 1
     let state = 0
     let time = 0
     let requested = !reduced.matches
@@ -26,6 +29,8 @@
       const group = document.createElementNS(svgNamespace, 'g')
       const mode = path.closest('[data-state-only]')
       if (mode) group.dataset.stateOnly = mode.dataset.stateOnly
+      const source = path.closest('[data-night-source]')
+      if (source) group.dataset.nightSource = source.dataset.nightSource
       group.setAttribute('aria-hidden', 'true')
       const particles = Array.from({length: count}, () => {
         const circle = document.createElementNS(svgNamespace, 'circle')
@@ -54,11 +59,14 @@
     let rendered = false
     function render() {
       if (!rendered) {
-        svg.querySelector('[data-meter-fallback]')?.remove()
+        for (const fallback of svg.querySelectorAll('[data-meter-fallback]')) fallback.remove()
         for (const meter of meters) meter.node.removeAttribute('visibility')
         rendered = true
       }
+      const nightSource = time < emptyAt ? 'battery' : 'grid'
+      if (isNight() && svg.dataset.nightSource !== nightSource) svg.dataset.nightSource = nightSource
       for (const flow of flows) {
+        if (flow.group.dataset.nightSource && flow.group.dataset.nightSource !== nightSource) continue
         if (flow.group.dataset.stateOnly !== undefined &&
             Number(flow.group.dataset.stateOnly) !== state) continue
         if (!flow.points) {
@@ -92,8 +100,7 @@
         if (meter.mode === 'receipt') {
           meter.node.setAttribute('width', meter.width * progress * (state ? .95 : .39))
         } else {
-          const level = .16 + progress * .68
-          const battery = state ? 1 - level : level
+          const battery = isNight() ? Math.max(0, 1 - time / emptyAt) : .15 + progress * .85
           meter.node.setAttribute('height', meter.height * battery)
           meter.node.setAttribute('y', meter.y + meter.height * (1 - battery))
         }
@@ -102,14 +109,18 @@
 
     function tick(timestamp) {
       frameId = undefined
-      if (lastFrame !== undefined) time = (time + Math.min(timestamp - lastFrame, 50) / 1000) % duration
+      if (lastFrame !== undefined) {
+        const elapsed = time + Math.min(timestamp - lastFrame, 50) / 1000
+        time = isNight() ? Math.min(elapsed, duration) : elapsed % duration
+        if (isNight() && time === duration) requested = false
+      }
       lastFrame = timestamp
       render()
       sync()
     }
 
     function sync() {
-      const label = requested ? 'Pausar' : 'Reproducir'
+      const label = requested ? 'Pausar' : time === duration ? 'Repetir' : 'Reproducir'
       if (button.textContent !== label) button.textContent = label
       if (requested && visible && !document.hidden) {
         if (frameId === undefined) frameId = requestAnimationFrame(tick)
@@ -126,28 +137,41 @@
       get time() { return time },
       get state() { return state },
       pause() { requested = false; sync() },
-      play() { requested = true; sync() },
+      play() {
+        if (time === duration) {
+          time = 0
+          render()
+        }
+        requested = true
+        sync()
+      },
       seek(seconds) {
         if (!Number.isFinite(seconds)) return
         player.pause()
-        time = ((seconds % duration) + duration) % duration
+        time = isNight() ? Math.max(0, Math.min(seconds, duration)) : ((seconds % duration) + duration) % duration
         render()
       },
       setState(value) {
-        if (value !== 0 && value !== 1) return
+        if (!select || (value !== 0 && value !== 1) || state === value) return
+        const restart = time === duration && !reduced.matches
+        time = 0
+        lastFrame = undefined
         state = value
         element.dataset.state = String(state)
         select.value = String(state)
+        if (restart) requested = true
         render()
+        sync()
       },
       setVisible(value) { visible = value; sync() },
       sync,
     }
 
     button.addEventListener('click', () => requested ? player.pause() : player.play())
-    select.addEventListener('change', () => player.setState(Number(select.value)))
+    select?.addEventListener('change', () => player.setState(Number(select.value)))
     reduced.addEventListener('change', () => reduced.matches ? player.pause() : player.play())
     controls.hidden = false
+    render()
     sync()
     return player
   }

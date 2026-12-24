@@ -67,3 +67,7 @@
 @media (min-width: 740px) {
   .gp-explain { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
 }
+
+.gp-scene svg [data-night-source="grid"],
+.gp-scene svg[data-night-source="grid"] [data-night-source="battery"] { display: none; }
+.gp-scene svg[data-night-source="grid"] [data-night-source="grid"] { display: inline; }
