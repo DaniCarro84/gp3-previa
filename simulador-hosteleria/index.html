@@ -2,179 +2,252 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:#143731;font:16px/1.49 system-ui,sans-serif}main,header{max-width:1150px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{background:#113f38;color:white}nav strong,small{font-size:.8rem;letter-spacing:.055em}button,select,input{font:inherit;border:1px solid #bfd2c8;border-radius:8px;background:white;color:#163e37;padding:9px 12px;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:600}button:hover,button.active{background:#d8f48c;color:#163e37}h1{font:normal clamp(32px,4.6vw,57px)/1.07 Georgia;letter-spacing:-.03em;margin:12px 0}h2{font-size:21px;margin:0 0 8px}p{margin:8px 0 14px;max-width:88ch}section{margin:16px 0;background:white;border-radius:14px;padding:20px;border:1px solid #dfe5dc}label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:600;gap:4px}input{width:100%;font-size:16px;font-weight:500}input:invalid{border-color:maroon}.grid,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px}.cards{grid-template-columns:repeat(3,1fr)}article{background:#e8f0ea;border-radius:12px;padding:18px}article:nth-child(2){background:#133f39;color:white}article:nth-child(3){background:#e1efb9}article strong{display:block;font:normal 32px Georgia;margin:7px 0;overflow-wrap:anywhere}article span,small{display:block}small{letter-spacing:0;font-size:14px}#status{border-left:4px solid #4f8049;padding-left:13px;font-weight:600;margin:18px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;text-align:right}td,th{padding:10px;border-bottom:1px solid #e6ece8;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#ecf0ea}summary{cursor:pointer;font-weight:650}summary+p{margin-top:14px}.row{display:flex;gap:7px;flex-wrap:wrap}.muted{color:#516863}#band{height:14px;border-radius:10px;display:flex;overflow:hidden;margin:16px 0}#band i{background:#568573}#band i+i{background:#afcd53}#band i+i+i{background:#dda963}#band i+i+i+i{background:#143f39}#technical{width:100%;height:calc(100vh - 84px);border:0}a{color:#006452}#invalid{color:#932f24} [hidden]{display:none!important}
 @media(max-width:720px){.cards{grid-template-columns:1fr}main,header,section,article{padding:14px}.grid{grid-template-columns:1fr 1fr}label{min-width:0}article strong{font-size:27px}.row button{font-size:13px}}@media print{body{background:white;font-size:10pt}button,nav{display:none}.scroll{overflow:visible}td,th{padding:3px;font-size:9pt}section,article{break-inside:avoid}article:nth-child(2){color:black}.grid{grid-template-columns:repeat(5,1fr)}}
+</style><style>
+body{background:#f3f5ef}html{scroll-behavior:smooth;scroll-padding-top:12px}nav a{color:white;text-decoration:none;font-size:.9rem}nav .row{gap:20px}header{padding:16px 20px}section{padding:21px 23px}h1{font-size:clamp(34px,4vw,48px)}h3{margin:12px 0 5px}input,select{min-width:0;background:#fafbf8;padding:8px}label{min-width:0}summary{padding:10px 0}details{border-top:1px solid #dfe5dc;margin-top:12px}button.primary{background:#123e36;color:white;border:1px solid #113f38}button.primary:hover{background:#276453}button{padding:8px 11px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #85b860}p,small{max-width:92ch}.grid{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.label{letter-spacing:.11em;text-transform:uppercase;font-size:12px;font-weight:700;color:#34685a}.positive{color:#17643e}.warning{color:#983713}.hint{background:#fff4d8;color:#76401b;padding:12px;border-radius:8px}.outcome{padding:20px 24px;background:#113f38;color:white;border-radius:14px}.outcome h2{color:#deefa9;font:normal 28px Georgia}.outcome .row{margin-top:13px}.outcome p{margin-bottom:5px}.cards{margin-top:14px}article{min-width:0}article strong{font-size:30px}.chartline{display:grid;grid-template-columns:115px 1fr 106px;align-items:center;gap:10px;margin:12px 0;font-size:14px}.chartline b{text-align:right}.chartline i{background:#266452;height:18px;border-radius:3px}.chartline:first-child i{background:#97a9a2}tr.selected td{background:#e2f1c0}tr td:first-child{text-align:left}td,th{padding:8px}#plans td:first-child{white-space:normal;min-width:175px}#plans td button{text-align:left;font-size:13px;width:100%;background:transparent}#plans td button:hover{background:#e2f1c0}#bars{height:160px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #80968e;margin:16px 0 36px}#bars div{flex:1;display:flex;align-items:flex-end;gap:2px;position:relative;height:100%}#bars i{flex:1;background:#a5bab4}#bars i+i{background:#116252}#bars span{position:absolute;bottom:-24px;left:25%;font-size:12px}.num{font-variant-numeric:tabular-nums}#invalid:not(:empty){background:#fee4d0;padding:14px}#recommend{font-size:16px}.pill{padding:5px 10px;background:#e4eed0;display:inline-block;font-size:13px;border-radius:18px;color:#294937}.mini{font-size:14px}.info{margin-top:10px}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.split>div{min-width:0}#profile input{font-size:14px}#chosen{width:100%;font-weight:600}.w{margin:12px 0}.scroll{border-radius:8px}.row button{flex-grow:0}section small{color:#47615a}#financeRows td{white-space:normal}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr;gap:6px}.cards{grid-template-columns:1fr}section{padding:15px}.chartline{grid-template-columns:72px 1fr 88px;font-size:12px}.outcome{padding:16px}#bars{gap:3px}#bars span{left:0;font-size:10px}label{font-size:13px}nav .row{gap:13px}h1{font-size:32px}.cards article{display:grid;grid-template-columns:1fr 1fr;align-items:center}.cards strong{font-size:23px;text-align:right}.cards span{grid-column:span 2;font-size:14px}#bars div{gap:1px}#csv{grid-column:1/-1}}
+@media print{.outcome,.outcome h2{color:#143731}details:not([open]){display:none}#plans button{display:inline-block;color:black}section{break-inside:auto}tr{break-inside:avoid}header,.noprint{display:none}}
 </style></head>
-<body><nav><header><strong>GREEN PATH　 /　 ENERGÍA</strong><div class="row"><button id="finance" class="active" onclick="view(false)">Reparto y financiación</button><button id="energy" onclick="view(true)">Batería y solar</button></div></header></nav>
-<main id="work"><small>HOSTELERÍA　 /　 ESTUDIO DE VIABILIDAD</small><h1>¿Cuánto ahorro necesita cada parte?</h1>
-<p>El local conserva parte del ahorro desde el primer mes. Green Path gestiona los equipos y un inversor financia su instalación. Compare quién asume las pérdidas cuando baja el ahorro.</p>
-<div class="row"><button onclick="preset(250)">Ejemplo de 250 €/mes</button><button onclick="preset(350)">Ejemplo de 350 €/mes</button><button onclick="preset(150)">Local de 150 €/mes</button><button onclick="window.print()">Imprimir</button></div>
-<p class="muted"><small>Casos ficticios. Los botones restablecen todos los supuestos. Datos locales, sin envío. No es una oferta de inversión.</small></p>
-<section><h2>Condiciones del proyecto</h2><div class="grid" id="params"></div>
-<p><label>Cómo cobra el inversor<select id="type"><option value="fixed">Cuota fija a cargo de Green Path</option><option value="risk">Solo con caja disponible, hasta el límite mensual</option></select></label></p>
-<details><summary>Variar el ahorro mes a mes y simular incidencias</summary><p>El perfil se repite cada año. Los importes mensuales sustituyen al ahorro uniforme. Puede usar importes negativos si la intervención encarece la factura. Las pérdidas de cobro se aplican solo al mes indicado del contrato.</p>
-<label style="display:block"><input type="checkbox" id="custom" style="width:auto"> Usar perfil mensual</label><div class="grid" id="profile"></div><br><div class="grid" id="event"></div></details>
-<p id="invalid" role="alert"></p></section>
-<div id="out" aria-live="polite"><div class="cards" id="summary"></div>
-<div id="status"></div>
-<section><h2>Destino de cada euro</h2><p id="cash"></p><div id="band"></div><small id="legend"></small><p id="threshold"></p><p id="liquidity"></p></section>
-<section><h2>Si el ahorro se desvía</h2><p>Se estresan los ahorros positivos. Se mantienen los meses en pérdida, los impagos y los costes.</p><div class="scroll"><table><thead><tr><th>Escenario</th><th>Local / mes</th><th>Green Path / mes</th><th>VAN operador</th><th>Cobertura¹</th><th>TIR inversor</th><th>Fondo necesario</th></tr></thead><tbody id="cases"></tbody></table></div><small>¹ Caja disponible tras gastos y antes de pagar al inversor, dividida por las cuotas previstas en todo el plazo. Un valor de 1 cubre las cuotas sin margen agregado. El fondo necesario es el mayor déficit acumulado, sin repartir caja previa.</small></section>
-<section><h2>Liquidaciones del contrato</h2><p id="totals"></p><button onclick="download()">Descargar meses en CSV</button><details><summary>Ver calendario completo</summary><div class="scroll"><table><thead><tr><th>Mes</th><th>Ahorro</th><th>Local</th><th>Cuota neta²</th><th>Costes</th><th>Inversor</th><th>Green Path</th><th>Caja acumulada</th></tr></thead><tbody id="calendar"></tbody></table></div></details><small>² Cuota al cliente menos abonos, antes de impagos. En meses con sobrecoste atribuible, el cliente recibe la diferencia y su ahorro neto queda en cero.</small></section></div>
-<section><h2>Cómo aplicar la prueba a un local</h2><p><b>1. Acordar la referencia.</b> Recalcular doce meses comparables con horarios, ocupación, clima y precios pactados. Medir consumos por usos. Separar un cambio de contrato que podría conseguirse sin comprar equipos.</p><p><b>2. Medir el ahorro incremental.</b> Validar por separado regulación del frío y climatización, horarios, consumos en cierre, solar simultánea y almacenamiento. No volver a cobrar los mismos kWh. En «Batería y solar» se comprueban capacidad y potencia. Traslade al perfil mensual solo la mejora de factura verificada antes de la cuota, incluyendo la recarga y el valor del excedente perdido. Las dos pestañas son independientes.</p>
-<p><b>3. Presupuestar todo.</b> El capital se paga al instalador al inicio. Incluya montaje, equipos, diagnóstico y legalización. Los costes mensuales deben cubrir mantenimiento, desgaste, monitorización, seguro, gestión y venta. Introduzca una avería aparte si no está provisionada. No cuente daños evitados por apagones como ingresos disponibles para cuotas.</p>
-<p><b>4. Acordar el riesgo.</b> El cliente no adelanta dinero ni asume una cuota mínima. Ahorro negativo atribuible implica abono. Si hay discrepancia se suspende el cobro y se concilia. Con cuota fija, Green Path responde frente al inversor incluso en meses malos. Con pago variable, se aplica primero la caja a los costes y después al inversor hasta la cuota teórica. Los déficits no se recuperan más tarde. El inversor puede perder principal.</p>
-<p><b>5. Decidir.</b> Antes de contratar, validar financiación y solvencia, mantenimiento y tiempos de respuesta, duración del arrendamiento del local, propiedad, salida anticipada y destino final de los equipos. Acordar el tratamiento de cambios de actividad y el ajuste anual. Comprobar la normativa aplicable con el asesor. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2016-1460">RD 56/2016</a>.</p>
-<small>Modelo sin impuestos ni comisiones financieras, valor residual cero y pagos al cierre de mes. La rentabilidad anual efectiva del inversor se calcula sobre los cobros previstos y la salida inicial. El VAN de Green Path descuenta su caja mensual a la tasa indicada. Las simulaciones no garantizan la solvencia de las partes ni sustituyen un presupuesto o contrato.</small></section></main>
-<iframe hidden title="Estudio de baterías y energía solar" id="technical" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Green Path | Simulador de energía para locales&lt;/title&gt;
-&lt;style&gt;
-*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#19354a;font:16px/1.45 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:28px 18px}h1{font: bold 2.45em/1.08 Georgia;margin:12px 0}h2{font-size:1.26rem;margin:0 0 .45rem}header b,small{color:#10665f}p{margin:.5em 0;max-width:89ch}section{background:white;border:1px solid #d5e0df;padding:20px;margin-top:18px;border-radius:12px;break-inside:avoid}
-.grid,.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:13px;margin-top:16px}label{font-size:.87rem;font-weight:600;display:flex;flex-direction:column;justify-content:space-between}input,textarea,button{padding:9px;font:inherit;border:1px solid #8aafb2;border-radius:6px;max-width:100%;margin-top:5px;color:#133943;background:#f7fcfc}input:invalid{border:2px solid #b44222}textarea{width:100%;font:14px monospace}button{background:#105e5b;color:white;cursor:pointer;margin:8px 8px 0 0;padding:9px 16px}button:hover{background:#19354a}.result{background:#e5f3ef;border-radius:6px;padding:14px;margin-bottom:12px}.result strong{display:block;font: bold 1.53rem Georgia;color:#0c5853}.warn{color:#983711;font-weight:600}small{font-size:.86rem}code{overflow-wrap:anywhere}#notice{position:sticky;top:0;background:#fff2d6;padding:0 12px}.bar{height:15px;display:flex;margin:14px 0;background:#ccc;border-radius:5px;overflow:hidden}.bar span{background:#156965}.bar i{background:#dd9935}details{margin-top:10px}summary{cursor:pointer;font-weight:600}@media print{body{background:white;font-size:10pt}button,textarea,details,input[type=file]{display:none}main,section{padding:6px}.grid,.result{grid-template-columns:repeat(4,1fr);gap:4px}input{padding:3px}h1{font-size:20pt}}
-&lt;/style&gt;&lt;main&gt;&lt;header&gt;&lt;b&gt;GREEN PATH　 /　 INGENIERÍA　 /　 26.12.2026&lt;/b&gt;&lt;h1&gt;¿Compensa instalar baterías en el local?&lt;/h1&gt;
-&lt;p&gt;Local piloto. Valores de ensayo, sin presupuesto ni ahorro acreditado. Los cálculos se hacen en este dispositivo. Los apartados 1 y 2 alimentan la inversión. El reparto de los apartados 3 y 4 se estudia aparte. Los precios deben estar en la misma base fiscal.&lt;/p&gt;
-&lt;button onclick=&quot;example(0)&quot;&gt;Restablecer ejemplo&lt;/button&gt;&lt;button onclick=&quot;print()&quot;&gt;Imprimir resultados&lt;/button&gt;&lt;/header&gt;
-&lt;p id=&quot;notice&quot; role=&quot;alert&quot; class=&quot;warn&quot;&gt;&lt;/p&gt;
-&lt;section style=&quot;border-top:5px solid #12665f&quot;&gt;&lt;h2 id=&quot;decision&quot;&gt;&lt;/h2&gt;&lt;div class=&quot;result&quot; id=&quot;score&quot;&gt;&lt;/div&gt;&lt;p id=&quot;reason&quot;&gt;&lt;/p&gt;
-&lt;button onclick=&quot;example(0)&quot;&gt;local piloto · reutilizar&lt;/button&gt;&lt;button onclick=&quot;example(1)&quot;&gt;Equipo nuevo&lt;/button&gt;&lt;button onclick=&quot;example(2)&quot;&gt;Otro local · alta rotación&lt;/button&gt;
-&lt;p&gt;&lt;small&gt;Los botones sustituyen los datos de inversión, autonomía y tarifa por ejemplos. Los importes son hipótesis para comparar y no precios de mercado. No utilice material averiado sin validación profesional.&lt;/small&gt;&lt;/p&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;Sin entrada para el local y cobro por ahorro&lt;/h2&gt;&lt;p&gt;En esta pestaña se ensaya la alternativa sin inversor financiero. El proveedor aporta el capital completo indicado abajo. Para otro cliente, pulse «Equipo nuevo» e introduzca su presupuesto. El porcentaje es una hipótesis negociable. El cliente conserva el resto desde el primer euro.&lt;/p&gt;&lt;div class=&quot;grid&quot; id=&quot;share&quot;&gt;&lt;/div&gt;&lt;div class=&quot;result&quot; id=&quot;shared&quot;&gt;&lt;/div&gt;&lt;p id=&quot;verdict&quot;&gt;&lt;/p&gt;
-&lt;small&gt;Proyección anual con ahorro uniforme por mes. Se excluyen apagones. Se carga a Green Path el mantenimiento, desgaste y gestión. Los extras del apartado 2 recaen en la factura. Las mejoras adicionales deben estar demostradas, libres de solapamiento y con su inversión incluida. El VAN usa la tasa y el plazo del proyecto, sin deuda ni valor residual. Antes de ofertar, simular los doce meses por separado.&lt;/small&gt;
-&lt;h2 style=&quot;margin-top:16px&quot;&gt;Liquidación de un mes real&lt;/h2&gt;&lt;p&gt;Compare el coste que habría tenido el mismo servicio sin intervención, ajustado por horario, actividad, clima y precios pactados, con el coste total tras la intervención, antes de cuota. Incluya pérdidas, gastos e impuestos con igual criterio.&lt;/p&gt;&lt;div class=&quot;grid&quot; id=&quot;month&quot;&gt;&lt;/div&gt;&lt;div class=&quot;result&quot; id=&quot;settle&quot;&gt;&lt;/div&gt;
-&lt;p&gt;Sin entrada ni mensualidad mínima. Con ahorro positivo se cobra el porcentaje acordado. Sin ahorro se cobra cero. Si la intervención encarece el servicio, el proveedor devuelve la diferencia atribuible. Con datos dudosos se suspende el cobro y se concilia después. Una factura mayor por ampliar horario no genera un abono automático.&lt;/p&gt;
-&lt;details open&gt;&lt;summary&gt;Prueba en local piloto antes de comercializar&lt;/summary&gt;&lt;p&gt;1. Registrar doce meses de facturas y curvas. Durante cuatro semanas medir por separado frío, cocina, climatización, iluminación y consumos de cierre. Anotar cubiertos, horarios, temperaturas y eventos. No alterar condiciones de conservación o ventilación.&lt;/p&gt;&lt;p&gt;2. Ensayar por fases contrato y potencia, horarios y consumos evitables, solar simultánea y por último batería sobre el consumo restante. Medir carga y descarga reales. Comparar semanas equivalentes y revisar estacionalidad con el año completo.&lt;/p&gt;&lt;p&gt;3. Emitir cada mes una liquidación interna sin cobrar. Probar menos ahorro, averías, impago y cierre anticipado. Si la batería no mejora el resultado incremental del paquete, dejarla fuera o justificarla por continuidad por separado.&lt;/p&gt;&lt;p&gt;4. Antes de firmar, acordar medida independiente, propiedad, mantenimiento, averías, seguros, financiación, salida y destino del equipo. Revisar garantías, fiscalidad y contrato con profesionales. Una cuota fija de renting con el financiador la asumiría Green Path, sin trasladarla al cliente en meses malos.&lt;/p&gt;&lt;/details&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;Inversión frente a seguir sin batería&lt;/h2&gt;&lt;p&gt;Introduzca costes adicionales, netos de IVA recuperable. Incluya en montaje las protecciones, cuadro, documentación y pruebas. Si ya tiene el material, considere su posible valor de venta.&lt;/p&gt;&lt;div id=&quot;inv&quot; class=&quot;grid&quot;&gt;&lt;/div&gt;
-&lt;h2 style=&quot;margin-top:20px&quot;&gt;Valor de evitar un cierre&lt;/h2&gt;&lt;p&gt;Cuente solo cortes que puedan cubrirse durante el tiempo objetivo. Valore margen de ventas conservado y producto salvado, descontando gastos. Deje el valor en cero hasta verificar las pérdidas.&lt;/p&gt;&lt;div id=&quot;cuts&quot; class=&quot;grid&quot;&gt;&lt;/div&gt;
-&lt;label style=&quot;display:block&quot;&gt;&lt;input id=&quot;tested&quot; type=&quot;checkbox&quot;&gt; Respaldo comprobado con las cargas y picos reales&lt;/label&gt;
-&lt;p id=&quot;breaks&quot;&gt;&lt;/p&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;1. ¿Cuánto aguanta el local si se va la luz?&lt;/h2&gt;&lt;p&gt;El corte se simula al nivel mínimo reservado durante el uso diario. La franja verde queda protegida para el corte. La naranja se puede usar cada día. El gris es el mínimo técnico.&lt;/p&gt;&lt;div id=&quot;a&quot; class=&quot;grid&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span id=&quot;keep&quot;&gt;&lt;/span&gt;&lt;i id=&quot;move&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div id=&quot;ar&quot; class=&quot;result&quot;&gt;&lt;/div&gt;&lt;p id=&quot;aw&quot;&gt;&lt;/p&gt;&lt;small&gt;Energía útil de respaldo = capacidad nominal × salud × (reserva − límite técnico) × rendimiento de salida. Dividir por la suma de carga y pérdidas auxiliares. Verificar por fase los picos, la duración de arranque, la salida de respaldo y el aislamiento de red. El tiempo calculado no certifica que el inversor pueda arrancar los equipos.&lt;/small&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;2. ¿Compensa cargar a bajo precio?&lt;/h2&gt;&lt;p&gt;Se usa solo la franja naranja y como máximo la demanda cara todavía sin cubrir. Introduzca días con oportunidad real y el sobrecoste anual de la nueva tarifa para el local sin desplazar consumo.&lt;/p&gt;&lt;div id=&quot;b&quot; class=&quot;grid&quot;&gt;&lt;/div&gt;&lt;div id=&quot;br&quot; class=&quot;result&quot;&gt;&lt;/div&gt;&lt;p id=&quot;bw&quot;&gt;&lt;/p&gt;&lt;small&gt;Margen por kWh entregado = precio evitado − precio de carga / rendimiento de ciclo − desgaste. El saldo anual compara la tarifa nueva con la alternativa sin batería. Si ya tiene la tarifa, ponga su diferencia a cero. No se imputa el valor de continuidad.&lt;/small&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;Resultado anual de la inversión&lt;/h2&gt;&lt;p&gt;La simulación limita la descarga según la potencia, las horas, la demanda y el desgaste de capacidad. Utiliza el margen del apartado 2. Si el margen es negativo evita hacer ciclos. Para cargar con solar introduzca como precio barato el valor sacrificado del sobrante residual y limite las horas a su disponibilidad efectiva.&lt;/p&gt;&lt;div style=&quot;overflow:auto&quot;&gt;&lt;table style=&quot;width:100%;text-align:right;font-variant-numeric:tabular-nums&quot; cellpadding=&quot;6&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Año&lt;/th&gt;&lt;th&gt;kWh útiles movidos&lt;/th&gt;&lt;th&gt;Reserva en horas&lt;/th&gt;&lt;th&gt;Neto eléctrico €&lt;/th&gt;&lt;th&gt;Cortes €&lt;/th&gt;&lt;th&gt;Acumulado descontado €&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;flows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p&gt;&lt;small&gt;VAN = suma de flujos anuales descontados menos inversión inicial. Precios constantes, descuento real, sin valor residual, ayudas ni financiación. El desgaste por kWh es una provisión para reposición. El plazo debe limitarse a la vida esperada. El retorno es el primer cierre de año con saldo descontado no negativo. Las horas y días son representativos, no una optimización horaria. No duplique gastos de espera ni mantenimiento.&lt;/small&gt;&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;3. ¿Cuánto vale repartir el sobrante?&lt;/h2&gt;&lt;p&gt;La coincidencia es la suma de los mínimos horarios entre demanda y asignación. Utilice una cifra de prueba o calcúlela en el apartado 4. El valor del excedente se estima por el importe realmente aprovechado en origen.&lt;/p&gt;&lt;div id=&quot;c&quot; class=&quot;grid&quot;&gt;&lt;/div&gt;&lt;div id=&quot;cr&quot; class=&quot;result&quot;&gt;&lt;/div&gt;&lt;p id=&quot;cw&quot;&gt;&lt;/p&gt;&lt;small&gt;Se supone que el sobrante sin uso conserva su valor. Si cambia, introduzca la pérdida anual en gastos fijos. El umbral es simple, sin descuento financiero. Recalcular las dos facturas mes a mes con sus límites, impuestos y saldos antes de decidir.&lt;/small&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;4. Cruce horario opcional&lt;/h2&gt;&lt;p&gt;Pegue un CSV con cuatro columnas separadas por punto y coma. Use una fila por hora en UTC, en orden, con la cuota del receptor entre 0 y 1. La exportación debe estar descontada del consumo y almacenamiento del origen. No incluya datos identificativos.&lt;/p&gt;&lt;code&gt;horaUTC;vertido_kWh;demanda_kWh;cuota&lt;/code&gt;
-&lt;textarea id=&quot;csv&quot; rows=&quot;5&quot; aria-label=&quot;Datos horarios&quot; placeholder=&quot;2026-03-01T10:00Z;3;2,4;1&quot;&gt;&lt;/textarea&gt;
-&lt;button onclick=&quot;demo()&quot;&gt;Cargar tres horas de prueba&lt;/button&gt;&lt;button onclick=&quot;cross()&quot;&gt;Cruzar datos&lt;/button&gt;&lt;button hidden id=&quot;use&quot;&gt;Aplicar año completo&lt;/button&gt;&lt;p id=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;small&gt;Se rechazan vacíos, fechas inválidas, duplicados, huecos, cuotas fuera de rango y cantidades negativas. Solo se puede trasladar un año completo consecutivo. Los intervalos incompletos no se extrapolan. Validar externamente cada factura y que las cuotas de todos los receptores sumen uno cada hora.&lt;/small&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;Para interpretar el resultado&lt;/h2&gt;&lt;p&gt;Compare primero la tarifa completa con el mismo consumo y potencia. Después recalcule el reparto con los precios horarios de la tarifa elegida. Por último simule la batería sobre el consumo restante y registre el estado de carga hora a hora. No sume directamente los tres resultados.&lt;/p&gt;&lt;p&gt;La solar remota requiere un reparto admitido y la red disponible. El saldo virtual representa dinero. Un respaldo local exige equipos aptos y comprobación profesional. Los ejemplos no son presupuestos ni recomendaciones de instalación.&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;
-&lt;script&gt;
-const $=i=&gt;document.getElementById(i),n=(v,d=2)=&gt;v.toLocaleString(&#x27;es-ES&#x27;,{minimumFractionDigits:d,maximumFractionDigits:d}),fmt=t=&gt;Math.floor(Math.round(t*60)/60)+&#x27; h &#x27;+String(Math.round(t*60)%60).padStart(2,&#x27;0&#x27;)+&#x27; min&#x27;;
-let names=[];
-function init(id,rows){for(const [k,l,v,max=1e8,min=0,step=&#x27;any&#x27;] of rows){names.push(k);$(id).insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;label&gt;&#x27;+l+&#x27;&lt;input type=&quot;number&quot; required id=&quot;&#x27;+k+&#x27;&quot; min=&quot;&#x27;+min+&#x27;&quot; max=&quot;&#x27;+max+&#x27;&quot; step=&quot;&#x27;+step+&#x27;&quot; value=&quot;&#x27;+v+&#x27;&quot;&gt;&lt;/label&gt;&#x27;)}}
-init(&#x27;a&#x27;,[[&#x27;cap&#x27;,&#x27;Capacidad total (kWh)&#x27;,10,1e5,.01],[&#x27;soh&#x27;,&#x27;Salud actual (%)&#x27;,90,100,.01],[&#x27;floor&#x27;,&#x27;Mínimo técnico (%)&#x27;,10,99.99],[&#x27;soc&#x27;,&#x27;Reserva de carga (%)&#x27;,75,100],[&#x27;eta&#x27;,&#x27;Eficiencia de salida (%)&#x27;,90,100,.01],[&#x27;load&#x27;,&#x27;Servicios medios (kW)&#x27;,1.5,1e5,.001],[&#x27;aux&#x27;,&#x27;Auxiliares en corte (kW)&#x27;,.1],[&#x27;target&#x27;,&#x27;Objetivo (horas)&#x27;,3,1e4,.01]]);
-init(&#x27;b&#x27;,[[&#x27;low&#x27;,&#x27;Precio barato (€/kWh)&#x27;,.08],[&#x27;high&#x27;,&#x27;Precio evitado (€/kWh)&#x27;,.171],[&#x27;rt&#x27;,&#x27;Rendimiento de ciclo (%)&#x27;,88,100,.01],[&#x27;wear&#x27;,&#x27;Desgaste (€/kWh útil)&#x27;,.03],[&#x27;days&#x27;,&#x27;Días de uso al año&#x27;,240,366,0,1],[&#x27;limit&#x27;,&#x27;Demanda cara (kWh/día)&#x27;,5],[&#x27;delta&#x27;,&#x27;Diferencia de tarifa (€/año)&#x27;,60.05,1e7,-1e7],[&#x27;expenses&#x27;,&#x27;Espera y otros (€/año)&#x27;,0]]);
-init(&#x27;c&#x27;,[[&#x27;match&#x27;,&#x27;Coincidencia (kWh/año)&#x27;,3000],[&#x27;buy&#x27;,&#x27;Compra evitada (€/kWh)&#x27;,.119],[&#x27;lost&#x27;,&#x27;Valor perdido (€/kWh)&#x27;,.04],[&#x27;extra&#x27;,&#x27;Otros costes (€/kWh)&#x27;,.005],[&#x27;fixed&#x27;,&#x27;Gastos fijos (€/año)&#x27;,60],[&#x27;build&#x27;,&#x27;Adaptación (€)&#x27;,800],[&#x27;balance&#x27;,&#x27;Saldo perdido una vez (€)&#x27;,180],[&#x27;years&#x27;,&#x27;Retorno objetivo (años)&#x27;,5,100,.01]]);
-function cards(id,list){$(id).innerHTML=list.map(([t,v])=&gt;&#x27;&lt;div&gt;&#x27;+t+&#x27;&lt;strong&gt;&#x27;+v+&#x27;&lt;/strong&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)}
-function calc(){
-const o=Object.fromEntries(names.map(k=&gt;[k,$(k).valueAsNumber]));
-let {cap,soh,floor,soc,eta,load,aux,target,low,high,rt,wear,days,limit,delta,expenses,match,buy,lost,extra,fixed,build,balance,years}=o;
-const bad=names.some(k=&gt;!$(k).validity.valid)||soc&lt;floor;
-$(&#x27;notice&#x27;).textContent=bad?&#x27;Revise los campos. La reserva debe alcanzar el mínimo técnico.&#x27;:&#x27;&#x27;;
-if(bad){for(let id of [&#x27;ar&#x27;,&#x27;br&#x27;,&#x27;cr&#x27;,&#x27;aw&#x27;,&#x27;bw&#x27;,&#x27;cw&#x27;])$(id).textContent=&#x27;&#x27;;$(&#x27;keep&#x27;).style.width=$(&#x27;move&#x27;).style.width=&#x27;0%&#x27;;return}
-let full=cap*soh*eta/10000,back=full*(soc-floor)/100,daily=full*(100-soc)/100,h=back/(load+aux),r=floor+100*target*(load+aux)/full;
-$(&#x27;keep&#x27;).style.width=(soc-floor)+&#x27;%&#x27;;$(&#x27;move&#x27;).style.width=(100-soc)+&#x27;%&#x27;;
-cards(&#x27;ar&#x27;,[[&#x27;Autonomía&#x27;,fmt(h)],[&#x27;Respaldo útil&#x27;,n(back,3)+&#x27; kWh&#x27;],[&#x27;Reserva necesaria&#x27;,r&gt;100?&#x27;Supera el 100 %&#x27;:n(Math.ceil(r*10)/10,1)+&#x27; %&#x27;],[&#x27;Uso diario posible&#x27;,n(daily,3)+&#x27; kWh&#x27;]]);
-$(&#x27;aw&#x27;).textContent=(h&gt;=target?&#x27;Se alcanza el objetivo energético en este supuesto.&#x27;:&#x27;Falta energía para el objetivo indicado.&#x27;)+&#x27; Al 100 % de carga se obtendrían &#x27;+fmt(full*(1-floor/100)/(load+aux))+&#x27;.&#x27;;
-let m=high-low*100/rt-wear,q=Math.min(daily,limit)*days,year=q*m-delta-expenses;
-cards(&#x27;br&#x27;,[[&#x27;Energía desplazada&#x27;,n(q)+&#x27; kWh&#x27;],[&#x27;Margen por kWh&#x27;,n(m,4)+&#x27; €&#x27;],[&#x27;Margen anual&#x27;,n(m*q)+&#x27; €&#x27;],[&#x27;Saldo anual&#x27;,n(year)+&#x27; €&#x27;]]);
-$(&#x27;bw&#x27;).textContent=&#x27;Compra necesaria de &#x27;+n(q*100/rt)+&#x27; kWh al año. &#x27;+(m&lt;=0?&#x27;Cada ciclo pierde dinero o queda a cero. &#x27;:&#x27;&#x27;)+(q?&#x27;Precio evitado para cubrir también los costes indicados, &#x27;+n(low*100/rt+wear+(delta+expenses)/q,4)+&#x27; €/kWh.&#x27;:&#x27;No queda energía para arbitraje.&#x27;);
-let u=buy-lost-extra,g=match*u-fixed,f=build+balance;
-cards(&#x27;cr&#x27;,[[&#x27;Mejora anual&#x27;,n(g)+&#x27; €&#x27;],[&#x27;Caja del primer año&#x27;,n(g-f)+&#x27; €&#x27;],[&#x27;Recuperación simple&#x27;,g&gt;0?n(f/g)+&#x27; años&#x27;:&#x27;Sin retorno&#x27;],[&#x27;Mínimo al año&#x27;,u&gt;0?n(Math.ceil((fixed+f/years)/u),0)+&#x27; kWh&#x27;:&#x27;Sin margen&#x27;]]);
-$(&#x27;cw&#x27;).textContent=&#x27;Margen por kWh de uso directo de &#x27;+n(u,4)+&#x27; €. &#x27;+(g*years&gt;=balance?&#x27;Adaptación máxima compatible con el plazo de retorno de &#x27;+n(g*years-balance)+&#x27; €.&#x27;:&#x27;El objetivo no se logra ni con adaptación gratuita.&#x27;);
+<body><nav><header><strong>GREEN PATH　 /　 ENERGÍA</strong><div class="row"><a href="#input">Consumo</a><a href="#results">Equipos</a><a href="#bill">Factura</a><a href="#fin">Financiación</a></div></header></nav>
+<main><div class="line"><small class="label">Hostelería　/　Estudio horario　/　v4</small><span class="pill" id="quality"></span></div>
+<h1>¿Qué instalar y cuánto se ahorra?</h1>
+<p>Parta de los kWh de su factura. La herramienta compara contratos, equipos y horarios de carga durante un año. Puede pedirle además que busque la inversión mínima para un objetivo.</p>
+<div class="row noprint"><button onclick="sample(0)">Bar de ejemplo</button><button onclick="sample(1)">Restaurante con cubierta</button><button onclick="sample(2)">Batería disponible y respaldo</button><button onclick="print()">Imprimir estudio</button></div>
+<section id="input"><div class="line"><h2>1. El consumo del local</h2><button class="noprint" onclick="document.querySelector('#filebox').open=true;location.hash='filebox'">Importar curva horaria</button></div>
+<div class="grid" id="start"></div><div class="row noprint"><button class="primary" onclick="calculate(true)">Ver ahorro y equipos ↓</button></div><small class="info" id="annual"></small>
+<details id="filebox"><summary>Curva horaria y archivo de datos del local</summary>
+<p>Importe las horas de un año natural de Madrid en orden UTC. La columna solar es el excedente disponible de la nave antes del reparto, en kWh. La demanda del local se mide antes de la intervención. P1, P2 o P3 indican el periodo facturable. Use cero para una medida nula. Los datos se procesan solo en su navegador.</p>
+<div class="row"><button onclick="template()">Descargar CSV de ejemplo</button><label>Curva CSV con punto y coma<input id="csv" type="file" accept=".csv,.txt"></label><button onclick="clearData()">Retirar curva</button></div>
+<small>horaUTC;demanda_kWh;solar_kWh;periodo<br>Ejemplo de primera hora de 2025: 2024-12-31T23:00Z;1,8;0;P3</small>
+<p id="message" role="alert"></p><div class="row"><button onclick="saveCase()">Guardar parámetros</button><label>Cargar parámetros JSON<input type="file" accept=".json" id="json"></label></div><small>Los parámetros no incluyen las filas del CSV. Vuelva a cargarlo por separado. Los botones de ejemplo restablecen el estudio.</small></details>
+<details id="profile"><summary>Perfil sin curva, periodos y horario de apertura</summary><div id="hours" class="grid"></div><small class="info">Sin CSV se sintetizan horas de 2025 según el horario y la carga permanente. Se distribuye el total según los porcentajes indicados. P1 de 10 a 14 y de 18 a 22, P3 de 0 a 8 y fin de semana, resto P2. Sin festivos. Los domingos se aplica el mismo horario. Los precios pueden ser iguales. Para otros calendarios importe la curva ya clasificada.</small></details>
+<details open><summary>Precio de energía, potencia y cuotas</summary>
+<div id="prices"></div><div class="grid w" id="power"></div><small>Use importes sin impuestos en todo el estudio. La cuota fija de cada tarifa incluye los demás conceptos constantes. Para contratos de tres periodos de energía y dos de potencia. Se mantiene la misma potencia. No se suponen rebajas de potencia por tener batería.</small></details>
+<details><summary>Solar compartida o placas propias</summary><div class="grid" id="solarInputs"></div><small class="info">El reparto se aplica al vertido de origen, después del consumo de la nave. El coste por kWh asignado representa lo que se deja de cobrar en origen o el precio de participación, sin duplicarlos. Para cubierta, cada panel incluye su montaje y se añade el coste fijo del inversor solar y trámites. Son hipótesis de coste. Ajuste con mediciones y presupuesto.</small></details>
+<details><summary>Consumos evitables y coste del control</summary><div class="grid" id="controls"></div><small class="info">Solo se descuenta una carga prescindible medida durante el cierre, hasta el límite del consumo de cada hora. No desconectar frío, seguridad ni ventilación necesaria. Con potencia evitable cero no se propone control.</small></details>
+<details><summary>Baterías, inversores, instalación y pérdidas</summary><div class="grid" id="battery"></div><small class="info">Se compara cada número de módulos con las dos potencias de inversor. Puede introducir el coste de revisar y adaptar un equipo disponible. No usar equipos averiados sin diagnóstico y conformidad profesional. Para descartar uno de los inversores, asigne potencia cero.</small></details>
+<details><summary>Apagones y servicios imprescindibles</summary><div class="grid" id="backup"></div><small class="info">La batería conserva el mínimo técnico y la energía necesaria para el corte. Si se piden horas, la selección exige potencia media, arranque y capacidad suficientes. El ensayo no confirma fases, conmutación, relación entre inversor y BMS ni seguridad en modo aislado. El respaldo no cuenta como ahorro de factura.</small></details>
+<details><summary>Plazo, mantenimiento y reparto del ahorro</summary><div class="grid" id="terms"></div><small class="info">La vida económica y el plazo de financiación pueden ser distintos. Los costes de servicio al cliente se restan una vez. Los costes de administración de Green Path se aplican solo al contrato financiado.</small></details>
+<div class="line w"><button class="primary" onclick="calculate(true)">Comparar instalaciones</button><small id="state"></small></div><div role="alert" id="invalid"></div></section>
+<div id="answer">
+<div id="results" class="outcome"><small id="caption"></small><h2 id="recTitle"></h2><p id="recommend"></p><div class="row"><button onclick="choose(best.id)">Mayor valor actual</button><button id="cheapest" onclick="choose(goalPlan.id)">Mínima inversión para el objetivo</button><button id="battPick" onclick="choose(batPlan.id)">Mejor opción con batería</button></div></div>
+<div id="summary" class="cards"></div>
+<section><h2>2. Qué instalar en el escenario seleccionado</h2><select id="chosen" aria-label="Instalación a inspeccionar" onchange="choose(+this.value)"></select><p id="why" class="mini"></p>
+<div class="split"><div><div class="scroll"><table><thead><tr><th>Partida</th><th>Importe</th></tr></thead><tbody id="bom"></tbody></table></div><p id="spec" class="mini"></p></div><div><h3>Coste anual comparable</h3><div id="compare"></div><p id="pay"></p><small id="extra"></small></div></div>
+<p class="hint" id="warn"></p>
+<details open><summary>Alternativas comparadas</summary><small>Pulse un equipo para ver su factura, coste y financiación. Cada fila conserva la mejor tarifa y regla de carga por valor actual. Las comparaciones directas de tarifa aparecen por separado.</small><div class="scroll w"><table><thead><tr><th>Configuración</th><th>Tarifa</th><th>Inversión</th><th>Neto / año</th><th>VAN</th><th>Respaldo</th></tr></thead><tbody id="plans"></tbody></table></div><button onclick="allRows=!allRows;renderTable()" id="more">Ver todas</button> <button onclick="exportPlans()">Descargar comparativa</button></details></section>
+<section id="bill"><h2>3. De dónde sale el ahorro</h2><div class="split"><div><div id="breakdown"></div></div><div id="balance"></div></div><h3>Coste mensual antes y después</h3><small>Gris, contrato actual. Verde, suministro y costes de energía del escenario. Sin inversión ni mantenimiento.</small><div id="bars"></div>
+<div class="scroll"><table><thead><tr><th>Mes</th><th>Consumo kWh</th><th>Red kWh</th><th>Solar directa</th><th>Carga solar</th><th>Carga red</th><th>Descarga</th><th>Antes</th><th>Después</th><th>Diferencia</th></tr></thead><tbody id="monthly"></tbody></table></div><p><button onclick="hourly()">Descargar las horas simuladas</button></p></section>
+<section id="fin"><h2>4. ¿Lo pueden financiar los ahorros?</h2><p id="finNote"></p><div class="grid" id="risk"></div><table><tbody id="financeRows"></tbody></table><br><div class="scroll"><table><thead><tr><th>Ahorro</th><th>Local / mes</th><th>Operador / mes</th><th>Inversor / mes</th><th>TIR anual</th><th>Caja necesaria</th></tr></thead><tbody id="stress"></tbody></table></div><p id="finText" class="mini"></p><button id="cashflow" onclick="exportFin()">Descargar liquidaciones</button></section>
+<section><details><summary>Método, límites y criterios de decisión</summary>
+<p>Escenarios de preestudio. Los ejemplos no son tarifas vigentes, presupuestos ni mediciones de un cliente. El objetivo es ahorro neto mensual medio frente al contrato actual, tras servicio y desgaste, antes de financiar. Por defecto se elige el mayor valor actual neto (VAN), incluyendo no hacer nada. El objetivo busca la alternativa más barata, aunque su VAN sea negativo. Compruebe siempre el valor adicional frente a cambiar solo la tarifa.</p>
+<p>Las placas propias siguen una curva solar sintética estacional en hora local normalizada por kWp y recortada a la potencia del inversor solar. La generación compartida usa la curva importada o la misma forma estimada. Son vías alternativas. La compensación del sobrante se limita a la compra de energía del mes. El cálculo del reparto incluye el coste de todas las unidades asignadas. Revalidar condiciones y medida con la distribuidora. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089">RD 244/2019</a>.</p>
+<p>La batería comienza sin energía para el uso diario. Se protege una reserva independiente. Se prioriza el consumo directo y se prueban reglas de carga solar y en periodos baratos si hay margen tras pérdidas y desgaste. Se limita la carga de red al hueco de potencia contratado en esa hora. No se descarga a la red. No se valora carga final sobrante. Los máximos horarios no sustituyen picos instantáneos. El resultado es el mejor entre los tamaños y reglas probados, no un óptimo universal.</p>
+<p>El consumo y los precios se mantienen constantes en términos reales. La caída anual se aplica al ahorro positivo atribuible a la batería como sensibilidad económica. La reserva se comprueba al inicio. Para garantizar autonomía futura, pruebe la salud de fin de vida. No se añaden impuestos, ayudas, valor residual o penalizaciones. El desgaste se valora por kWh entregado. No duplique reposición y desgaste.</p>
+<p>En financiación externa, el inversor aporta el coste instalado al inicio. El operador cubre los sobrecostes atribuibles al servicio y el local conserva su porcentaje del ahorro positivo. Con cuota fija, el operador responde aunque un mes pierda dinero. Con la opción variable el inversor solo recibe hasta la cuota teórica con la caja disponible después de gastos, sin arrastre. La TIR es la rentabilidad de esos cobros simulados. No constituye una oferta. Validar propiedad, salida y riesgo de crédito.</p></details></section></div></main>
+<script>function irr(a,c){if(!a.some(v=>v>0))return null;let lo=-.999999,hi=1;for(let i=0;i<80;i++){let r=(lo+hi)/2,p=0;for(let j=a.length-1;j>=0;j--)p=(p+a[j])/(1+r);if(p>c)lo=r;else hi=r}return (1+(lo+hi)/2)**12-1}
+const $=id=>document.getElementById(id), euro=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),fmt=(x,n=1)=>x.toLocaleString('es-ES',{maximumFractionDigits:n}),sum=a=>a.reduce((x,y)=>x+y,0),months='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ');
+const defaults={},sel={},row=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function fields(area,defs){for(let [id,label,v,min=0,max=1e6,step='any'] of defs){
+defaults[id]=v;let opt=Array.isArray(min);sel[id]=opt;
+$(area).insertAdjacentHTML('beforeend','<label>'+label+(opt?'<select id="'+id+'">'+min.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>':'<input id="'+id+'" type="number" step="'+step+'" min="'+min+'" max="'+max+'" required>')+'</label>');$(id).value=v}}
+fields('start',[['kwh','Consumo (kWh)',36000,1,1e7],['unit','Periodo',0,['Año','Mes medio','Día medio']],['goal','Ahorro deseado (€/mes)',100],['goalBase','Medir objetivo frente a',0,['Contrato actual','Mejor tarifa sin equipos']],['mode','Origen solar',1,['Sin solar','Excedente compartido','Cubierta propia']],['target','Respaldo mínimo (h)',0,0,48]]);
+fields('hours',[['p1','Consumo P1 (%)',32,0,100],['p2','Consumo P2 (%)',28,0,100],['open','Abre (0–23 h)',8,0,23,1],['close','Cierra (0–23 h)',23,0,23,1],['base','Carga en cierre (% de abierta)',25,1,100]]);
+const tariffs=['Actual','Fija alternativa','Por periodos'];
+for(let j=0;j<3;j++){
+$('prices').insertAdjacentHTML('beforeend','<h3>'+tariffs[j]+'</h3><div id="pr'+j+'" class="grid"></div>');
+fields('pr'+j,[[0,1,2].map(i=>['t'+j+i,'P'+(i+1)+' €/kWh',[[.15,.15,.15],[.12,.12,.12],[.18,.11,.08]][j][i],0,5]),[['fa'+j,'Pot. 1 €/kW año',[42,30,33][j]],['fb'+j,'Pot. 2 €/kW año',[15,30,33][j]],['fee'+j,'Fijo €/mes',0]]].flat())}
+fields('power',[['kw1','Potencia P1 (kW)',14,0,1000],['kw2','Potencia P2 (kW)',14,0,1000],['eligible','Ofertas a probar',0,['Todas','Solo actual','Actual y fija','Actual y periodos']]]);
+fields('solarInputs',[['solar','Vertido anual de origen (kWh)',6000],['beta','Asignación al local (%)',100,0,100],['lost','Coste por kWh asignado (€)',.04,0,5],['join','Alta y medida (€)',600],['sub','Cuota del reparto (€/mes)',5],['credit','Compensación residual (€/kWh)',.04,0,5],['maxPV','Paneles que caben',16,0,40,1],['panel','Potencia por panel (Wp)',450,1,1000],['yieldPV','Rendimiento (kWh/kWp año)',1350,0,2400],['panelCost','Panel montado (€)',250],['pvCost','Inversor solar y trámites (€)',1400],['solarKW','Inversor solar AC (kW)',6,0.1,100]]);
+fields('controls',[['avoid','Carga evitable en cierre (W)',0,0,50000],['ctrlCost','Control y montaje (€)',300]]);
+fields('battery',[['mod','Capacidad por módulo (kWh)',5,0.1,100],['modKW','Potencia por módulo (kW)',3,0.1,100],['maxB','Máximo de módulos',4,0,8,1],['unitCost','Precio por módulo (€)',1100],['inv1','Inversor A (kW)',3,0,100],['cost1','Precio A (€)',900],['inv2','Inversor B (kW)',5,0,100],['cost2','Precio B (€)',1300],['install','Montaje y protecciones (€)',700],['soh','Salud (%)',95,1,100],['floor','Mínimo técnico (%)',10,0,99],['eta','Eficiencia de ciclo (%)',88,1,100],['eff','Eficiencia de salida (%)',92,1,100],['wear','Desgaste (€/kWh útil)',.03,0,5],['idle','Espera del inversor (W)',15,0,500]]);
+fields('backup',[['reserve','Reserva mínima de carga (%)',10,0,100],['critical','Servicios críticos (kW)',1.5,.01,100],['aux','Auxiliares en corte (kW)',.1,0,5],['surge','Pico total de arranque (kW)',2.8,0,100],['eps','Cuadro de respaldo y EPS (€)',500]]);
+fields('terms',[['years','Vida del estudio (años)',8,1,25,1],['discount','Descuento real (% anual)',6,0,100],['maint','Servicio anual (% inversión)',1,0,100],['fall','Caída anual del ahorro de batería (%)',2,0,100],['share','Retiene el local (%)',40,1,99],['term','Meses de financiación',60,1,240,1],['rate','Interés efectivo anual (%)',8,0,100],['admin','Administración (€/mes)',20,0,5000]]);
+fields('risk',[['riskType','Pago al inversor',0,['Cuota fija','Limitado a caja']],['basis','Ahorro a repartir',0,['Solo mejora técnica','También cambio de tarifa']],['bad','Mes de impago (0 = nunca)',0,0,240,1],['repair','Avería adicional (€)',0],['when','Mes de avería',1,1,240,1]]);
+let data=null,v,H,plans=[],choice,best,batPlan,goalPlan,free,ref,allRows=false,timer,tests=0,flows,gridPower;
+function sample(i){clearTimeout(timer);data=null;$('csv').value='';$('json').value='';$('message').textContent='';
+let a=[{},{kwh:72000,mode:2,avoid:450,goal:100,goalBase:1,kw1:14.9,kw2:14.9,maxPV:20,solarKW:8},{kwh:35000,mode:1,goal:50,unitCost:0,cost1:250,cost2:0,inv2:0,maxB:2,install:500,eps:250,target:3,reserve:75,soh:90,eff:90}][i];
+for(let k in defaults)$(k).value=a[k]??defaults[k];calculate(false)}
+function values(){let x={};for(let k in defaults){let e=$(k);if(!e.disabled&&(!e.validity.valid||e.value===''))throw Error('Revise «'+e.parentElement.firstChild.textContent+'».');x[k]=+e.value}
+if(x.p1+x.p2>100&&!data)throw Error('P1 y P2 juntos no pueden superar el 100 %.');
+if(x.eta>x.eff)throw Error('El rendimiento del ciclo no puede superar el de descarga.');
+if(x.bad>x.term||(x.repair>0&&x.when>x.term))throw Error('El mes de incidencia queda fuera del plazo.');
+if(x.term>x.years*12)throw Error('La financiación excede el horizonte del estudio. Amplíe los años o reduzca el plazo.');
+return x}
+const dates=new Map();
+function calendar(y){
+if(dates.has(y))return dates.get(y);
+let f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hourCycle:'h23',hour:'2-digit',month:'2-digit',day:'2-digit',year:'numeric'}),arr=[];
+for(let t=Date.UTC(y,0,1)-36e5;t<Date.UTC(y+1,0,1)-36e5;t+=36e5){
+let [d,m,yr,h]=f.format(t).match(/\d+/g).map(Number),dow=new Date(Date.UTC(yr,m-1,d)).getUTCDay(),p=dow===6||dow===0||h<8?2:(h>=10&&h<14||h>=18&&h<22)?0:1;
+let season=Math.cos(2*Math.PI*(m-6.5)/12),span=6+1.6*season,shape=(1+.38*season)*Math.max(0,Math.cos(Math.PI*.5*(h+.5-(m>=4&&m<=10?14:13))/span));
+arr.push({utc:new Date(t).toISOString().slice(0,16)+'Z',h,m:m-1,p,s:shape})}
+dates.set(y,arr);return arr}
+function parseCsv(str){
+let lines=str.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/);if(lines.shift().trim()!=='horaUTC;demanda_kWh;solar_kWh;periodo')throw Error('Cabecera incorrecta. Use el ejemplo descargable.');
+if(!/^\d{4}-12-31T23:00Z;/.test(lines[0]))throw Error('Empiece por la primera hora del año de Madrid en UTC.');
+let year=Number(lines[0].slice(0,4))+1;if(year<2000||year>2100)throw Error('Año no admitido.');
+let cal=calendar(year);if(cal.length!==lines.length)throw Error('Se requieren '+cal.length+' horas completas. Recibidas '+lines.length+'.');
+let out=lines.map((l,i)=>{let a=l.split(';').map(k=>k.trim());if(a.length!==4||a[0]!==cal[i].utc||!/^P[123]$/.test(a[3])||a.slice(1,3).some(k=>!/^\d+([.,]\d+)?$/.test(k)||+k.replace(',','.')>1e6))throw Error('Revise dato, hueco, orden o duplicado en línea '+(i+2)+'.');return {load:+a[1].replace(',','.'),sun:+a[2].replace(',','.'),p:+a[3][1]-1}});
+if(!out.some(o=>o.load>0))throw Error('Consumo anual cero. Revise las lecturas.');return {year,out}}
+function build(x,source=data){
+let cal=calendar(source?.year||2025),a=[],tot=[0,0,0],solar=0;
+for(let i=0;i<cal.length;i++){
+let c=cal[i],h=c.h,active=x.open===x.close|| (x.open<x.close?h>=x.open&&h<x.close:h>=x.open||h<x.close),p=source?source.out[i].p:c.p;
+let load=source?source.out[i].load:active?(h>=13&&h<=15||h>=20&&h<=22?1.55:1):x.base/100;
+tot[p]+=load;solar+=c.s;a.push({...c,p,load,active})}
+let target=x.kwh*[1,12,365][x.unit],split=[x.p1,x.p2,100-x.p1-x.p2];
+a.forEach((c,i)=>{if(!source)c.load=target*split[c.p]/100*c.load/tot[c.p];c.sun=source?source.out[i].sun:c.s*x.solar/solar;c.pv=c.s*x.yieldPV/solar;c.cut=c.active?0:Math.min(c.load,x.avoid/1000);c.limit=c.p===2?x.kw2:x.kw1});return a}
+function reserveOf(x,b){let factor=b*x.mod*x.soh/100*x.eff/100;
+let pct=b?Math.max(x.reserve,x.floor+x.target*(x.critical+x.aux)*100/factor):0;
+return {pct,usable:factor*(1-pct/100),hours:b?factor*(pct-x.floor)/100/(x.critical+x.aux):0}}
+const policy=['Sin ciclos','Solar residual','Solar y valle a punta','Solar y valle a horas rentables'];
+function totals(){return {demand:0,direct:0,charge:0,fromGrid:0,output:0,exported:0,grid:0,energy:0,paid:0,invoice:0,cut:0,loss:0,credit:0,extra:0,gen:0,standby:0,fix:0}}
+function simulate(x,hours,plan,tar,rule,detail=false){
+let {b,kw,panels,shared,ctrl}=plan,prices=[0,1,2].map(j=>x['t'+tar+j]),low=Math.min(...prices),peak=Math.max(...prices),month=Array.from({length:12},totals),eta=x.eta/100;
+let cap=reserveOf(x,b).usable,limit=Math.min(kw,b*x.modKW),stored=0,chargeFloor=low/eta+x.wear,solarFloor=x.credit/eta+x.wear,track=[],inverter=b?x.idle/1000:0;
+let fromSun=0,fromNight=0,hi=0;
+for(let j=0;j<hours.length;j++){
+ let c=hours[j],p=prices[c.p],m=month[c.m],cut=ctrl?c.cut:0,load=c.load-cut+inverter,gen=shared?c.sun*x.beta/100:Math.min(x.solarKW,c.pv*panels*x.panel/1000);
+ let direct=Math.min(load,gen),ex=gen-direct,net=load-direct,sk=0,gk=0,out=0;
+ if(rule&&cap>0){
+ if(ex>1e-10&&peak>solarFloor){sk=Math.min(ex,limit,Math.max(0,cap-stored)/eta);ex-=sk;fromSun+=sk*eta}
+ else if(rule>=2&&p===low&&peak>chargeFloor&&net>=0&&ex<1e-10){
+ gk=Math.min(limit,Math.max(0,c.limit-net),Math.max(0,cap-stored)/eta);fromNight+=gk*eta;
+ }else if(net>0&&(rule!==2||p===peak)){
+ let max=Math.min(limit,net),u=p>chargeFloor?Math.min(max,fromNight):0;fromNight-=u;let w=p>solarFloor?Math.min(max-u,fromSun):0;fromSun-=w;out=u+w}
+ stored=fromSun+fromNight;
+ }
+ let grid=net+gk-out;
+ hi=Math.max(hi,grid-c.limit);m.demand+=c.load;m.direct+=direct;m.cut+=cut;m.gen+=gen;m.charge+=sk;m.fromGrid+=gk;m.output+=out;m.exported+=ex;m.grid+=grid;m.energy+=grid*p;m.paid+=shared?gen*x.lost:0;m.standby+=inverter;
+ if(detail)track.push([c.utc,c.load,gen,cut,direct,sk,gk,out,stored,grid,ex,p,c.limit])
 }
-function reset(){ $(&#x27;use&#x27;).hidden=true;$(&#x27;msg&#x27;).textContent=&#x27;&#x27;}
-document.addEventListener(&#x27;input&#x27;,e=&gt;{if(e.target.id===&#x27;csv&#x27;)reset();else calc()});calc();
-function demo(){$(&#x27;csv&#x27;).value=&#x27;horaUTC;vertido_kWh;demanda_kWh;cuota\n2026-03-01T10:00Z;3;2,4;1\n2026-03-01T11:00Z;0;2;1\n2026-03-01T12:00Z;4;3;0,5&#x27;;cross()}
-function cross(){
-reset();let prev,start,share=0,demand=0,used=0,rows=$(&#x27;csv&#x27;).value.replace(/^\uFEFF/,&#x27;&#x27;).trimEnd().split(/\r?\n/);try{
-if(rows.shift()!==&#x27;horaUTC;vertido_kWh;demanda_kWh;cuota&#x27;||!rows.length)throw Error(&#x27;Copie la cabecera exacta y añada datos.&#x27;);
-for(let i=0;i&lt;rows.length;i++){let [iso,...vals]=rows[i].split(&#x27;;&#x27;).map(x=&gt;x.trim()),ts=Date.parse(iso);
-if(!/^\d{4}-\d\d-\d\dT\d\d:00Z$/.test(iso)||!isFinite(ts)||new Date(ts).toISOString().slice(0,16)+&#x27;Z&#x27;!==iso||i&amp;&amp;ts-prev!==3600000)throw Error(&#x27;Fecha, hueco o duplicado en línea &#x27;+(i+2));
-if(i===0)start=new Date(ts);prev=ts;
-if(vals.length!==3||vals.some(x=&gt;!/^\d+(?:[.,]\d+)?$/.test(x)||Number(x.replace(&#x27;,&#x27;,&#x27;.&#x27;))&gt;1e8))throw Error(&#x27;Dato inválido en línea &#x27;+(i+2));
-let [v,c,b]=vals.map(x=&gt;Number(x.replace(&#x27;,&#x27;,&#x27;.&#x27;)));if(b&gt;1)throw Error(&#x27;Cuota superior a uno en línea &#x27;+(i+2));share+=v*b;demand+=c;used+=Math.min(v*b,c)}
-let end=new Date(start);end.setUTCFullYear(end.getUTCFullYear()+1);let ok=end.getTime()===prev+3600000;
-$(&#x27;msg&#x27;).textContent=rows.length+&#x27; horas. Demanda &#x27;+n(demand)+&#x27; kWh, asignación &#x27;+n(share)+&#x27; kWh, coincidencia &#x27;+n(used)+&#x27; kWh y sobrante &#x27;+n(share-used)+&#x27; kWh. &#x27;+(ok?&#x27;Año completo.&#x27;:&#x27;Muestra parcial o periodo distinto de un año.&#x27;);
-$(&#x27;use&#x27;).hidden=!ok;$(&#x27;use&#x27;).onclick=()=&gt;{$(&#x27;match&#x27;).value=used.toFixed(5);calc();$(&#x27;cr&#x27;).scrollIntoView()}
-}catch(e){$(&#x27;msg&#x27;).textContent=e.message}}
+let yearly=totals(),fixed=(x.kw1*x['fa'+tar]+x.kw2*x['fb'+tar])/12+x['fee'+tar];
+for(let m of month){m.fix=fixed;m.credit=Math.min(m.energy,m.exported*x.credit);m.extra=m.paid+(shared?x.sub:0);m.invoice=m.energy+m.fix-m.credit+m.extra;m.loss=(m.charge+m.fromGrid)*(1-eta);for(let k in m)yearly[k]+=m[k]}
+return {month,yearly,stored,hi,track,tar,rule}}
+function parts(p,x){
+let a=[];
+if(p.ctrl)a.push(['Programador y control de cargas',x.ctrlCost]);
+if(p.shared)a.push(['Adaptación de medida y reparto',x.join]);
+if(p.panels){a.push([p.panels+' paneles de '+x.panel+' Wp y montaje',x.panelCost*p.panels],['Inversor FV '+x.solarKW+' kW y trámites',x.pvCost])}
+if(p.b){a.push([p.b+' módulos de '+x.mod+' kWh',p.b*x.unitCost],['Inversor '+p.kind+' de '+p.kw+' kW',p.kind==='A'?x.cost1:x.cost2],['Protecciones y montaje',x.install]);if(x.target>0)a.push(['Cuadro prioritario y conmutación EPS',x.eps])}
+return a}
+function nameOf(p){return [p.ctrl?'Control':'',p.shared?'Reparto':'',p.panels?p.panels+' paneles':'',p.b?fmt(v.mod*p.b,2)+' kWh / '+p.kw+' kW ('+p.kind+')':''].filter(Boolean).join(' + ')||'Sin equipos'}
 
-init(&#x27;inv&#x27;,[[&#x27;equip&#x27;,&#x27;Inversor o reparación (€)&#x27;,250],[&#x27;batt&#x27;,&#x27;Baterías o valor cedido (€)&#x27;,0],[&#x27;install&#x27;,&#x27;Montaje y trámites (€)&#x27;,750],[&#x27;maint&#x27;,&#x27;Mantenimiento (€/año)&#x27;,40],[&#x27;term&#x27;,&#x27;Años de uso&#x27;,8,25,1,1],[&#x27;rate&#x27;,&#x27;Descuento real (%)&#x27;,5,100],[&#x27;fade&#x27;,&#x27;Pérdida anual de capacidad (%)&#x27;,2,100],[&#x27;power&#x27;,&#x27;Potencia efectiva de carga y descarga (kW)&#x27;,2,10000],[&#x27;cheapHours&#x27;,&#x27;Horas baratas al día&#x27;,3,24],[&#x27;peakHours&#x27;,&#x27;Horas caras al día&#x27;,3,24]]);
-init(&#x27;cuts&#x27;,[[&#x27;freq&#x27;,&#x27;Cortes cubribles al año&#x27;,0],[&#x27;damage&#x27;,&#x27;Pérdida evitable por corte (€)&#x27;,0]]);
-init(&#x27;share&#x27;,[[&#x27;pct&#x27;,&#x27;Parte de Green Path (%)&#x27;,60,99],[&#x27;other&#x27;,&#x27;Otras mejoras netas (€/año)&#x27;,0],[&#x27;admin&#x27;,&#x27;Gestión y seguro (€/año)&#x27;,60]]);
-init(&#x27;month&#x27;,[[&#x27;reference&#x27;,&#x27;Coste de referencia (€)&#x27;,900],[&#x27;actual&#x27;,&#x27;Coste real sin cuota (€)&#x27;,750]]);
-const base=Object.fromEntries(names.map(k=&gt;[k,$(k).value]));
-function example(index){
-let changes=[{},{equip:1300,batt:3500,install:1200},{equip:350,batt:500,install:650,cap:20,soh:100,low:.05,high:.25,soc:30,days:320,limit:14,power:5,delta:0,load:1,target:2}][index];
-for(let k of names)if(!$(&#x27;c&#x27;).contains($(k)))$(k).value=changes[k]??base[k];
-$(&#x27;tested&#x27;).checked=false;calc();invest()}
-function invest(){
-let v=Object.fromEntries(names.map(k=&gt;[k,$(k).valueAsNumber]));
-let {equip,batt,install,maint,term,rate,fade,power,cheapHours,peakHours,freq,damage,cap,soh,floor,soc,eta,rt,load,aux,target,low,high,wear,days,limit,expenses,delta}=v;
-for(let k of [&#x27;flows&#x27;,&#x27;score&#x27;,&#x27;reason&#x27;,&#x27;breaks&#x27;,&#x27;shared&#x27;,&#x27;verdict&#x27;,&#x27;settle&#x27;])$(k).textContent=&#x27;&#x27;;
-if($(&#x27;notice&#x27;).textContent||cheapHours+peakHours&gt;24){$(&#x27;decision&#x27;).textContent=&#x27;Revise los campos y las horas del día&#x27;;return}
-let {pct,other,admin,reference,actual}=v;
-let split=s=&gt;Math.max(0,s)*pct/100+Math.min(0,s);
-let gap=reference-actual,fee=split(gap);
-cards(&#x27;settle&#x27;,[[&#x27;Cuota&#x27;,n(Math.max(fee,0))+&#x27; €&#x27;],[&#x27;Abono al local&#x27;,n(Math.max(-fee,0))+&#x27; €&#x27;],[&#x27;Gasto final&#x27;,n(actual+fee)+&#x27; €&#x27;],[&#x27;Ahorro del local&#x27;,n(gap-fee)+&#x27; €&#x27;]]);
-let gp=0,first=0,retained=0,extraPV=0;
-let cost=equip+batt+install, pv=0,protection=0,weight=0,pay=null,m=high-low*100/rt-wear;
-for(let t=1;t&lt;=term;t++){
-let energy=cap*soh*eta/10000*(1-fade/100)**(t-1),hours=energy*(soc-floor)/100/(load+aux);
-let q=m&gt;0?days*Math.min(limit,energy*(100-soc)/100,power*cheapHours*rt/100,power*peakHours):0;
-let net=q*m-maint-expenses-delta,eligible=hours&gt;=target&amp;&amp;power&gt;=load+aux,benefit=eligible&amp;&amp;$(&#x27;tested&#x27;).checked?freq*damage:0,df=(1+rate/100)**(-t);
-let saving=net+maint+wear*q+other,collection=split(saving);
-gp+=(collection-maint-wear*q-admin)*df;
-extraPV+=df*pct/100;
-if(t===1){first=collection;retained=saving-collection}
-pv+=net*df;protection+=benefit*df;if(eligible)weight+=df;
-let cum=pv+protection-cost;if(cum&gt;=0&amp;&amp;!pay)pay=t;
-$(&#x27;flows&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;tr style=&quot;background:&#x27;+(t%2?&#x27;#eff5f5&#x27;:&#x27;white&#x27;)+&#x27;&quot;&gt;&lt;td&gt;&#x27;+[t,n(q,1),n(hours),n(net),n(benefit),n(cum)].join(&#x27;&lt;/td&gt;&lt;td&gt;&#x27;)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;)}
-cards(&#x27;shared&#x27;,[[&#x27;Local conserva, año 1&#x27;,n(retained)+&#x27; €&#x27;],[&#x27;Cobro neto, año 1&#x27;,n(first)+&#x27; €&#x27;],[&#x27;VAN Green Path&#x27;,n(gp-cost)+&#x27; €&#x27;],[&#x27;Capital máximo&#x27;,n(Math.max(0,gp))+&#x27; €&#x27;]]);
-$(&#x27;verdict&#x27;).textContent=(gp&gt;cost&amp;&amp;retained&gt;0?&#x27;Candidato a prueba mensual. &#x27;:&#x27;No aprobar con estas hipótesis. &#x27;)+(gp&lt;0?&#x27;El servicio pierde dinero incluso sin inversión. &#x27;:&#x27;&#x27;)+&#x27;Si falta margen, probar más ahorro medido o menos coste. El coste de reutilizar un equipo no representa el coste de replicarlo.&#x27;;
-let van=pv+protection-cost;
-$(&#x27;decision&#x27;).textContent=van&gt;0?(pv&gt;cost?&#x27;Rentable por ahorro eléctrico en este escenario&#x27;:&#x27;Rentable solo al incluir los cortes evitados&#x27;):van===0?&#x27;En el punto de equilibrio&#x27;:&#x27;No se recupera la inversión en este escenario&#x27;;
-cards(&#x27;score&#x27;,[[&#x27;Inversión inicial&#x27;,n(cost)+&#x27; €&#x27;],[&#x27;VAN solo electricidad&#x27;,n(pv-cost)+&#x27; €&#x27;],[&#x27;VAN con respaldo&#x27;,n(van)+&#x27; €&#x27;],[&#x27;Retorno descontado&#x27;,pay?&#x27;Año &#x27;+pay:&#x27;Fuera del plazo&#x27;]]);
-$(&#x27;reason&#x27;).textContent=(pv+protection&gt;0?&#x27;Inversión máxima para quedar a cero, &#x27;+n(pv+protection)+&#x27; €. &#x27;:&#x27;Los flujos no justifican desembolso inicial. &#x27;)+(weight?&#x27;Para equilibrar la inversión se necesitan &#x27;+n(Math.max(0,cost-pv)/weight)+&#x27; € anuales de daños evitados en los años con autonomía suficiente.&#x27;:&#x27;No se cumple el objetivo de respaldo con la potencia y reserva indicadas.&#x27;);
-$(&#x27;breaks&#x27;).textContent=&#x27;Valor actual de los cortes evitados, &#x27;+n(protection)+&#x27; €. &#x27;+($(&#x27;tested&#x27;).checked?&#x27;Se incluye solo en años que alcanzan el objetivo.&#x27;:&#x27;Excluido hasta comprobar el respaldo.&#x27;);
+function compare(){
+let list=[],id=0;tests=0;
+let pvSizes=[0];if(v.mode===2)for(let k=1;k<=v.maxPV;k++)pvSizes.push(k);
+let tars=[[0,1,2],[0],[0,1],[0,2]][v.eligible];
+let disc=Array.from({length:v.years},(_,i)=>(1+v.discount/100)**(-i-1)),ann=sum(disc),fade=sum(disc.map((q,i)=>q*(1-v.fall/100)**i));
+let bare={b:0,kw:0,kind:'',ctrl:0,panels:0,shared:0},initial=simulate(v,H,bare,0,0);ref=initial.yearly.invoice;
+for(let ctrl of v.avoid&&H.some(c=>c.cut>0)?[0,1]:[0])for(let shared of v.mode===1&&v.beta&&H.some(c=>c.sun>0)?[0,1]:[0])for(let panels of pvSizes){
+ let part={...bare,ctrl,shared,panels},base=tars.map(t=>simulate(v,H,part,t,0)),nonbat;
+ function make(p,sim,baseSim){
+ let cost=sum(parts(p,v).map(x=>x[1])),gross=ref-sim.yearly.invoice,annual=cost*v.maint/100+sim.yearly.output*v.wear,net=gross-annual,bat=baseSim.yearly.invoice-sim.yearly.invoice-sim.yearly.output*v.wear;
+ return {...p,...sim,cost,gross,annual,net,bat,baseSim,van:net*ann-cost-Math.max(0,bat)*(ann-fade),hours:p.b?reserveOf(v,p.b).hours:0}
+ }
+ function add(p){p.id=id++;p.label=nameOf(p);list.push(p)}
+ let pool=base.map(s=>make(part,s,s));tests+=pool.length;nonbat=pool.reduce((a,b)=>a.van>=b.van?a:b);
+ if(!ctrl&&!panels&&!shared){pool.forEach(add);free=nonbat}else add(nonbat)
+ for(let b=1;b<=v.maxB;b++)for(let [kw,kind] of [[v.inv1,'A'],[v.inv2,'B']]){
+ let power=Math.min(b*v.modKW,kw);
+ if(!kw||reserveOf(v,b).pct>100+1e-8||v.target>0&&power<Math.max(v.critical+v.aux,v.surge))continue;
+ let p={...part,b,kw,kind},winner=null;
+ for(let bs of base){
+ let ar=[0];if(shared||panels)ar.push(1);
+ let prices=[0,1,2].map(j=>v['t'+bs.tar+j]);
+ if(Math.max(...prices)>Math.min(...prices)*100/v.eta+v.wear)ar.push(2,3);
+ for(let rule of ar){
+ let sim=simulate(v,H,p,bs.tar,rule),candidate=make(p,sim,bs);tests++;
+ if(!winner||candidate.van>winner.van)winner=candidate;
+ }}
+ winner.without=nonbat;add(winner)
+ }}
+ return list}
+function calculate(scroll=false){
+clearTimeout(timer);$('invalid').textContent='';allRows=false;
+try{
+ for(let k of ['kwh','unit','p1','p2','solar'])$(k).disabled=!!data;
+ v=values();H=build(v);
+ let kwh=sum(H.map(c=>c.load));
+ $('annual').textContent=fmt(kwh,2)+' kWh/año · '+[0,1,2].map(i=>'P'+(i+1)+' '+fmt(sum(H.filter(c=>c.p===i).map(c=>c.load)),1)).join(' · ')+' kWh. '+(data?'Curva importada de '+data.year+'.':'Perfil estimado. Reemplace los supuestos por tarifas y presupuestos reales.');
+ $('quality').textContent=data?'CSV · '+H.length+' horas':'Ejemplo · 8.760 horas estimadas';
+ plans=compare();$('state').textContent=tests+' variantes calculadas · '+plans.length+' opciones';
+ let valid=plans.filter(p=>v.target===0||p.b).sort((a,b)=>b.van-a.van||a.cost-b.cost);
+ let offset=v.goalBase?free.net:0;let bestNet=valid.slice().sort((a,b)=>b.net-a.net)[0];
+ best=valid[0]||free;goalPlan=valid.filter(p=>(p.net-offset)/12+1e-8>=v.goal).sort((a,b)=>a.cost-b.cost||b.van-a.van)[0];batPlan=valid.find(p=>p.b);
+ $('cheapest').hidden=!goalPlan;$('battPick').hidden=!batPlan;
+ $('caption').textContent=valid.length?'MEJOR VALOR ACTUAL'+(v.target>0?' CON RESPALDO':''):'RESPALDO FUERA DEL RANGO ENSAYADO';
+ $('recTitle').textContent=valid.length?best.label+' · '+tariffs[best.tar]:'Ninguna combinación cubre el corte';
+ let min=v.target>0?Math.ceil(v.target*(v.critical+v.aux)/(v.mod*v.soh/100*(1-v.floor/100)*v.eff/100)-1e-10):0;
+ $('recommend').textContent=!valid.length?'Se necesitan al menos '+min+' módulos por energía y '+fmt(Math.max(v.surge,v.critical+v.aux),2)+' kW de salida efectiva. Revise capacidad, módulos e inversor. Se muestra solo la referencia sin respaldo.':
+ 'Con esta opción, '+euro(best.net/12)+' netos al mes y '+euro(best.cost)+' de inversión. '+(v.goalBase?'Objetivo adicional a la mejora de tarifa. ':'Objetivo frente al contrato actual. ')+(goalPlan?'Para alcanzar '+euro(v.goal)+'/mes con el menor desembolso, '+goalPlan.label+' con '+tariffs[goalPlan.tar]+', por '+euro(goalPlan.cost)+'.':'No se alcanzan '+euro(v.goal)+'/mes. El máximo es '+euro((bestNet.net-offset)/12)+' con '+bestNet.label+'. Faltan '+euro(v.goal-(bestNet.net-offset)/12)+'/mes.')+(best.van<0?' La autonomía exigida implica una pérdida económica.':'');
+ $('chosen').innerHTML=plans.map(p=>'<option value="'+p.id+'">'+p.label+' · '+tariffs[p.tar]+' · '+euro(p.cost)+'</option>').join('');
+ $('answer').hidden=false;choose(best.id);if(scroll)$('results').scrollIntoView();
+}catch(e){$('answer').hidden=true;$('invalid').textContent=e.message;$('state').textContent='Faltan datos';if(e.name!=='Error')console.error(e)}
 }
-document.addEventListener(&#x27;input&#x27;,invest);invest();
-&lt;/script&gt;&lt;/html&gt;"></iframe>
-<script>
-const el=id=>document.getElementById(id), euro=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR'}), dec=v=>v.toLocaleString('es-ES',{maximumFractionDigits:2}), percent=v=>v===null?'Sin cobros':dec(v*100)+' %';
-function view(b){el('work').hidden=b;el('technical').hidden=!b;el('finance').classList.toggle('active',!b);el('energy').classList.toggle('active',b);scrollTo(0,0)}
-const initial={},num=k=>el(k).valueAsNumber;
-function fields(group,rows){for(let [id,label,v,min=0,max=1e7,step='any'] of rows){initial[id]=v;el(group).insertAdjacentHTML('beforeend','<label>'+label+'<input id="'+id+'" type="number" step="'+step+'" required min="'+min+'" max="'+max+'" value="'+v+'"></label>')}}
-fields('params',[['saving','Ahorro bruto (€/mes)',250,-1e6],['capital','Capital instalado (€)',6000,1],['months','Plazo (meses)',60,1,240,1],['rate','Tipo efectivo anual (%)',8,0,100],['share','Cliente conserva (%)',40,1,99],['cost','Costes del operador (€/mes)',30],['discount','Descuento anual operador (%)',8,0,100],['fall','Caída anual del ahorro (%)',0,0,100],['goal','Margen deseado (€/mes)',40]]);
-fields('profile',Array.from({length:12},(_,i)=>['m'+i,'Mes '+(i+1)+' (€)',250,-1e6]));
-fields('event',[['bad','Mes impagado (0 = ninguno)',0,0,240,1],['repair','Avería extraordinaria (€)',0],['when','Mes de avería',1,1,240,1]]);
-function preset(s){for(let k in initial)el(k).value=initial[k];el('saving').value=s;el('custom').checked=false;el('type').value='fixed';paint()}
-function irr(a,c){if(!a.some(v=>v>0))return null;let lo=-.999999,hi=1;for(let i=0;i<80;i++){let r=(lo+hi)/2,p=0;for(let j=a.length-1;j>=0;j--)p=(p+a[j])/(1+r);if(p>c)lo=r;else hi=r}return (1+(lo+hi)/2)**12-1}
-function run(v,scale=1){
-let {capital:C,months:N,rate,cost,share,discount,fall,bad,repair,when}=v,r=(1+rate/100)**(1/12)-1,coef=r?r/(1-(1+r)**-N):1/N,due=C*coef;
-let gross=0,local=0,gp=0,pv=0,inv=0,avail=0,valley=0,loss=0,short=0,rows=[],flows=[];
-for(let i=1;i<=N;i++){
- let raw=v.custom?v['m'+((i-1)%12)]:v.saving,a=raw>0?raw*scale*(1-fall/100)**Math.floor((i-1)/12):raw;
- let l=Math.max(0,a)*share/100,b=a-l,miss=i===bad?Math.max(0,b):0,x=cost+(i===when?repair:0),free=b-miss-x,p=v.fixed?due:Math.min(due,Math.max(free,0)),net=free-p;
- flows.push(p);inv+=p;avail+=free;loss+=miss;gp+=net;gross+=a;local+=l;pv+=net/(1+discount/100)**(i/12);valley=Math.min(valley,gp);if(free<due-1e-7)short++;
- rows.push([i,a,l,b,x,p,net,gp,miss])
-}
-return {gross,local,gp,pv,inv,avail,loss,short,rows,coef,due,valley:-valley,cover:avail/(due*N),yield:irr(flows,C)}}
+function choose(i){
+ choice=plans[i];$('chosen').value=i;let p=choice,m=p.yearly,base=plans[0],add=p.net-free.net;
+ let simple=p.cost>0&&add>0?fmt(p.cost/add,1)+' años':p.cost?'No se recupera':'Sin inversión';
+ $('summary').innerHTML=[['Factura de partida',euro(ref/12),'Media mensual antes de impuestos'],['Ahorro neto / mes',euro(p.net/12),euro(p.net)+' al año tras costes'],['Inversión instalada',euro(p.cost),'Retorno simple frente a solo tarifa: '+simple]].map(a=>'<article><small>'+a[0]+'</small><strong>'+a[1]+'</strong><span>'+a[2]+'</span></article>').join('');
+ $('why').textContent='Selección visible · '+p.label+' · '+tariffs[p.tar]+'. '+((p.net-(v.goalBase?free.net:0))/12+1e-8>=v.goal?'Alcanza el objetivo económico.':'Por debajo del objetivo económico.')+(p.b?' '+policy[p.rule]+'.':'');
+ $('bom').innerHTML=parts(p,v).map(([label,c])=>row([label,euro(c)])).join('')+row([p.cost?'Total instalado':'Sin desembolso',euro(p.cost)]);
+ let res=reserveOf(v,p.b);
+ $('spec').textContent=(p.shared?'Asignación de '+fmt(v.beta)+' % del vertido de origen. Sin paneles en el local. ':p.panels?fmt(p.panels*v.panel/1000,2)+' kWp instalados en el local. ':'')+(p.b?'Potencia efectiva '+fmt(Math.min(p.kw,p.b*v.modKW),2)+' kW. '+fmt(res.usable,2)+' kWh útiles para ciclos, reserva '+fmt(res.pct,2)+' %. '+(v.target?'Autonomía inicial calculada de '+fmt(p.hours,2)+' h a '+fmt(v.critical,2)+' kW de servicios.':'Sin cuadro de respaldo en el presupuesto.'):'Sin batería ni alimentación de emergencia modelada.');
+ $('compare').innerHTML=[['Actual',ref],['Solo tarifa',free.yearly.invoice],['Elegida¹',m.invoice+p.annual]].map(([l,c])=>'<div class="chartline"><span>'+l+'</span><i style="width:'+100*c/Math.max(1,ref,m.invoice+p.annual)+'%"></i><b>'+euro(c)+'</b></div>').join('');
+ $('pay').textContent='¹ Incluye '+euro(p.annual)+' de servicio y desgaste al año. VAN a '+v.years+' años frente al contrato actual, '+euro(p.van)+'. Frente a la mejor tarifa sin equipos, '+euro(p.van-free.van)+'.';
+ $('extra').textContent='La instalación añade '+euro(add/12)+'/mes frente a la mejor tarifa sin inversión. '+(p.b?'Frente al mismo paquete sin batería y su mejor tarifa, la batería aporta '+euro((p.net-p.without.net)/12)+'/mes y cambia el VAN en '+euro(p.van-p.without.van)+'.':'');
+ $('warn').textContent=[v.target&&!p.b?'Esta referencia no cubre el apagón.':'',p.van<free.van-.01?'Esta opción vale menos que cambiar solo la tarifa.':'',Math.max(v.kw1,v.kw2)>15?'Modelo de tres periodos de energía. Si tiene seis periodos, el resultado no representa su contrato.':'',p.hi>.001?'El consumo horario supera la potencia contratada hasta en '+fmt(p.hi,2)+' kW. Contraste picos y fases.':'',p.shared?'Condicionado al reparto admitido y a validar el coste del sobrante.':'',p.b?'Validar modelo, capacidad medida, potencia sostenida, picos y compatibilidad.':'','Preestudio sin oferta vinculante.'].filter(Boolean).join(' ');
+ let t=plans.find(l=>l.tar===p.tar&&!l.ctrl&&!l.b&&!l.panels&&!l.shared);
+ let afterCtrl=plans.find(l=>l.ctrl&&!l.shared&&!l.panels&&!l.b);
+ let ctrlBill=p.ctrl?simulate(v,H,{b:0,kw:0,ctrl:1,shared:0,panels:0},p.tar,0).yearly.invoice:t.yearly.invoice;
+ let breakdown=[['Contrato elegido',ref-t.yearly.invoice],['Control de cargas',t.yearly.invoice-ctrlBill],['Solar y reparto',ctrlBill-p.baseSim.yearly.invoice],['Efecto de batería en factura',p.baseSim.yearly.invoice-m.invoice],['Ahorro bruto',p.gross],['Servicio y desgaste',-p.annual],['Ahorro anual neto',p.net]];
+ $('breakdown').innerHTML='<h3>Ahorro por medida al año</h3><table>'+breakdown.map(a=>row([a[0],euro(a[1])])).join('')+'</table>';
+ $('balance').innerHTML='<h3>Balance anual en kWh</h3><table>'+[['Demanda inicial',m.demand],['Consumo eliminado',m.cut],['Solar disponible',m.gen],['Solar usada directamente',m.direct],['Carga solar / red',fmt(m.charge)+' / '+fmt(m.fromGrid)],['Descarga aprovechada',m.output],['Pérdidas / espera',fmt(m.loss)+' / '+fmt(m.standby)],['Sobrante solar',m.exported],['Compra de la red',m.grid]].map(a=>row([a[0],typeof a[1]==='number'?fmt(a[1]):a[1]])).join('')+'</table>';
+ let max=Math.max(1,...base.month.concat(p.month).map(q=>q.invoice));
+ $('bars').innerHTML=p.month.map((q,j)=>'<div title="'+months[j]+' · '+euro(base.month[j].invoice)+' → '+euro(q.invoice)+'"><i style="height:'+100*base.month[j].invoice/max+'%"></i><i style="height:'+100*q.invoice/max+'%"></i><span>'+months[j]+'</span></div>').join('');
+ $('monthly').innerHTML=p.month.map((q,j)=>row([months[j],...[q.demand,q.grid,q.direct,q.charge,q.fromGrid,q.output].map(a=>fmt(a)),euro(base.month[j].invoice),euro(q.invoice),euro(base.month[j].invoice-q.invoice)])).join('');
+ renderTable();finance()}
+function renderTable(){
+ let head=[choice,best,goalPlan,free,batPlan,...plans.filter(p=>!p.b&&!p.shared&&!p.ctrl&&!p.panels),...plans.slice().sort((a,b)=>b.van-a.van)].filter(Boolean);
+ let list=[...new Set(head)];
+ $('more').hidden=list.length<=12;$('more').textContent=allRows?'Mostrar resumen':'Ver las '+list.length+' opciones';
+ $('plans').innerHTML=list.slice(0,allRows?list.length:12).map(p=>row(['<button onclick="choose('+p.id+')">'+p.label+'</button>',tariffs[p.tar],euro(p.cost),euro(p.net),euro(p.van),v.target&&p.b?fmt(p.hours,2)+' h':'—']).replace('<tr>',p.id===choice.id?'<tr class="selected">':'<tr>')).join('')}
 
-let latest;
-function paint(){
-let v={custom:el('custom').checked,fixed:el('type').value==='fixed'};
-el('saving').disabled=v.custom;el('profile').hidden=!v.custom;
-let invalid=false;for(let k in initial){v[k]=num(k);if(!el(k).disabled&&(v.custom||!/^m\d/.test(k))&&!el(k).validity.valid)invalid=true}
-invalid=invalid||v.bad>v.months||v.repair>0&&v.when>v.months;el('out').hidden=invalid;el('invalid').textContent=invalid?'Revise las cifras y los meses de incidencia. Deben caber en el plazo.':'';if(invalid)return;
-const n=v.months,a=run(v),low=run(v,.8),g=v.goal,t=v.share/100;
-latest=a;let ok=a.gp/n>=g-1e-6&&a.pv>0&&a.inv>v.capital&&a.local>0&&a.inv>=a.due*n-.001;
-const display=(title,amt,sub)=>'<article><small>'+title+'</small><strong>'+amt+'</strong><span>'+sub+'</span></article>';
-el('summary').innerHTML=display('Local · ahorro medio mensual',euro(a.local/n),euro(a.local)+' durante el contrato')+display('Green Path · margen medio mensual',euro(a.gp/n),'Valor actual neto de '+euro(a.pv))+display('Inversor · rentabilidad anual efectiva',percent(a.yield),euro(a.inv-v.capital)+' sobre el capital aportado');
-el('status').textContent=(ok?'Cumple el objetivo en el caso central. ':'No cumple todos los objetivos del caso central. ')+(low.pv<=0||low.inv<low.due*n-.001||low.local<=0?'Con un 20 % menos de ahorro se pierde valor o no se cubre el calendario.':'Con un 20 % menos se mantiene valor para el operador y se cubren las cuotas previstas.')+' Revisar riesgo de crédito y caja antes de invertir.';
-el('cash').textContent='De '+euro(a.gross/n)+' de ahorro medio mensual, el cliente retiene '+euro(a.local/n)+'. El inversor recibe '+euro(a.inv/n)+' al mes de media, incluido el principal. La cuota teórica es '+euro(a.due)+'.';
-let parts=[a.local,a.inv,v.cost*n+v.repair+a.loss,a.gp];el('band').hidden=parts.some(x=>x<0)||a.gross<=0;
-el('band').innerHTML=parts.map(x=>'<i style="width:'+100*x/Math.max(a.gross,.01)+'%"></i>').join('');
-el('legend').textContent=['Cliente','Inversor','Gastos e impagos','Green Path'].map((l,i)=>l+' '+euro(parts[i]/n)).join('  /  ');
-el('threshold').textContent='Con meses iguales y sin incidencias, se necesitan '+euro((v.cost+a.due)/(1-t))+' al mes para cubrir gastos y financiación, o '+euro((v.cost+g+a.due)/(1-t))+' para dejar '+euro(g)+' al operador. Con el ahorro medio de este escenario, el capital orientativo para ese margen es '+euro(Math.max(0,(a.avail/n-g)/a.coef))+'. Verifique los meses bajos individualmente.';
-el('liquidity').textContent=a.short+' de '+n+' meses no generan caja suficiente para la cuota teórica. '+(v.fixed?'Green Path asume la diferencia.':'El inversor deja de cobrar '+euro(Math.max(0,a.due*n-a.inv))+' respecto del calendario completo.')+' Fondo mínimo de caja según esta trayectoria, '+euro(a.valley)+'.';
-function row(xs){return '<tr><td>'+xs.join('</td><td>')+'</td></tr>'}
-el('cases').innerHTML=[.6,.8,1,1.2].map(k=>{let b=run(v,k);return row([k===1?'Central':(k>1?'+':'')+Math.round((k-1)*100)+' %',euro(b.local/n),euro(b.gp/n),euro(b.pv),dec(b.cover)+' ×',percent(b.yield),euro(b.valley)])}).join('');
-el('totals').textContent='En '+n+' meses, Green Path acumula '+euro(a.gp)+' después de gastos y pagos. El inversor aporta '+euro(v.capital)+' y recibe '+euro(a.inv)+' en total. Impagos simulados de '+euro(a.loss)+'.';
-el('calendar').innerHTML=a.rows.map(xs=>row([xs[0],...xs.slice(1,8).map(euro)])).join('')
-}
-function download(){let text='Mes;Ahorro;Local;Cuota neta;Costes;Inversor;Green Path;Caja acumulada;Impago\r\n'+latest.rows.map(xs=>xs.map((v,i)=>i?v.toFixed(2).replace('.',','):v).join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/csv;charset=utf-8'}));a.download='Flujos hosteleria.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-document.addEventListener('input',paint);paint();
+function cash(p,scale=1){
+let n=v.term,r=(1+v.rate/100)**(1/12)-1,fee=p.cost*(r?r/(1-(1+r)**-n):1/n),rows=[],local=0,gp=0,inv=0,low=0,pv=0,missed=0;
+for(let i=1;i<=n;i++){
+ let j=(i-1)%12,m=p.month[j],loss=Math.max(0,p.baseSim.month[j].invoice-m.invoice-m.output*v.wear)*(1-(1-v.fall/100)**Math.floor((i-1)/12));
+ let save=(v.basis?plans[0]:free).month[j].invoice-m.invoice-loss;save=save>0?save*scale:save;
+ let kept=Math.max(0,save)*v.share/100,charge=save-kept,bad=i===v.bad?Math.max(0,charge):0,spent=p.cost*v.maint/1200+m.output*v.wear+v.admin+(i===v.when?v.repair:0),available=charge-spent-bad;
+ let pay=v.riskType?Math.min(fee,Math.max(0,available)):fee,left=available-pay;
+ if(available<fee-1e-6)missed++;
+ gp+=left;inv+=pay;pv+=left/(1+v.discount/100)**(i/12);local+=kept;low=Math.min(low,gp);rows.push([i,save,kept,charge,bad,spent,pay,left,gp])}
+return {local:local/n,gp:gp/n,inv:inv/n,margin:inv-p.cost,low:-low,pv,missed,fee,rows,irr:p.cost?irr(rows.map(a=>a[6]),p.cost):null}}
+function finance(){
+ let p=choice;$('cashflow').hidden=!p.cost;$('financeRows').innerHTML='';$('stress').innerHTML='';$('finText').textContent='';
+ $('finNote').textContent=(p.cost?'Se financian '+euro(p.cost)+' a '+v.term+' meses. ':'No se necesita financiación para la opción seleccionada. Elija una instalación para simular los cobros. ')+(v.basis?'El reparto incluye la mejora contractual frente al precio actual.':'Se reparte solo la mejora frente a la mejor tarifa sin equipos. El ahorro contractual queda íntegro para el local.');
+ if(!p.cost)return;
+ flows=cash(p);
+ $('financeRows').innerHTML=[['Local · ahorro medio mensual en el reparto',euro(flows.local)],['Green Path · margen mensual tras pagar',euro(flows.gp)],['Inversor · cuota teórica mensual',euro(flows.fee)],['Cobros totales menos capital aportado',euro(flows.margin)],['VAN de Green Path',euro(flows.pv)]].map(a=>row(a)).join('');
+ $('stress').innerHTML=[.6,.8,1,1.2].map(q=>{let b=cash(p,q);return row([q===1?'Base':Math.round(q*100)+' %',euro(b.local),euro(b.gp),euro(b.inv),b.irr===null?'Sin cobros':fmt(b.irr*100,2)+' %',euro(b.low)])}).join('');
+ $('finText').textContent=(flows.gp>0&&flows.pv>0&&flows.local>0&&flows.margin>0&&flows.inv>=flows.fee-.001?'Las tres partes obtienen un resultado positivo en el escenario central. ':'No se acredita margen positivo para las tres partes al tipo solicitado. ')+flows.missed+' meses con menos caja que la cuota. El porcentaje de estrés reduce o eleva los ahorros positivos. Los costes y las pérdidas se mantienen. El fondo necesario supone que se conserva el excedente previo. No se reparten ventas o daños evitados.'}
+function dump(name,txt){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',txt],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function csv(name,header,rows){dump(name+'.csv',header+'\r\n'+rows.map(a=>a.map(v=>typeof v==='number'?String(+v.toFixed(7)).replace('.',','):v).join(';')).join('\r\n'))}
+function template(){let a=build({...defaults,mode:1},null);csv('Curva de ejemplo','horaUTC;demanda_kWh;solar_kWh;periodo',a.map(c=>[c.utc,c.load,c.sun,'P'+(c.p+1)]))}
+function exportPlans(){csv('Alternativas','Equipo;Tarifa;Regla;Inversion;Factura;Ahorro bruto anual;Gastos anuales;Neto anual;VAN;Horas EPS',plans.map(p=>[p.label,tariffs[p.tar],policy[p.rule],p.cost,p.yearly.invoice,p.gross,p.annual,p.net,p.van,v.target?p.hours:0]))}
+function exportFin(){csv('Reparto','Mes;Ahorro;Retenido;Cuota neta;Impago;Costes;Financiador;Margen;Acumulado',flows.rows)}
+function hourly(){csv('Balance horario','UTC;Demanda;Solar;Evitado;Directo;Carga solar;Carga red;Descarga;Disponible AC;Compra;Excedente;Precio;Limite',simulate(v,H,choice,choice.tar,choice.rule,true).track)}
+function saveCase(){try{dump('Estudio local.json',JSON.stringify({version:4,params:values()},null,2))}catch(e){$('message').textContent=e.message}}
+function clearData(){data=null;$('csv').value='';$('message').textContent='Curva retirada. Se utiliza el perfil estimado.';calculate()}
+function config(obj){if(obj.version!==4||!obj.params)throw Error('Archivo de parámetros incompatible.');
+for(let k in defaults){let u=obj.params[k],e=$(k);if(!Number.isFinite(u)|| (sel[k]?(!Number.isInteger(u)||u<0||u>=e.options.length):u<+e.min||u>+e.max||e.step==='1'&&!Number.isInteger(u)))throw Error('Parámetro inválido: '+k)}
+for(let k in defaults)$(k).value=obj.params[k]}
+for(let id of ['csv','json'])$(id).onchange=async e=>{try{
+let file=e.target.files[0];if(!file)return;if(file.size>3000000)throw Error('Archivo demasiado grande.');let raw=await file.text();
+if(id==='csv')data=parseCsv(raw);else config(JSON.parse(raw.replace(/^\uFEFF/,'')));
+$('message').textContent='Datos leídos. '+(data?'Curva activa de '+data.year+'.':'Se usa una curva estimada.');calculate()
+}catch(err){$('message').textContent=err.message+' Archivo rechazado. No se ha aplicado el cambio.';$(id).value=''}}
+document.addEventListener('input',e=>{if(!(e.target.id in defaults))return;clearTimeout(timer);$('answer').hidden=true;$('state').textContent='Recalculando…';timer=setTimeout(()=>calculate(),280)});
+sample(0);
+
 </script></body></html>
